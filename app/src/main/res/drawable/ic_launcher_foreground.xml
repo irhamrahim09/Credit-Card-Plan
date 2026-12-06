@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/foldcredit_icon_fg_1796560332282"
+        android:drawable="@drawable/foldcredit_wallet_icon_1796561826309"
         android:gravity="center" />
 </layer-list>

@@ -1,8 +1,7 @@
 <resources>
-    <style name="Theme.FoldCredit" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/obsidian_canvas</item>
-        <item name="android:statusBarColor">@color/obsidian_canvas</item>
-        <item name="android:navigationBarColor">@color/obsidian_canvas</item>
+    <style name="Theme.FoldCredit" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_canvas</item>
+        <item name="android:statusBarColor">@color/app_canvas</item>
+        <item name="android:navigationBarColor">@color/app_canvas</item>
     </style>
-    <color name="obsidian_canvas">#0B0E14</color>
 </resources>

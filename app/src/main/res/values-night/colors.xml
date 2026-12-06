@@ -1,0 +1,13 @@
+<resources>
+    <color name="app_canvas">#0B0E14</color>
+    <color name="widget_bg">#131822</color>
+    <color name="widget_inset">#0B0E14</color>
+    <color name="widget_border">#283244</color>
+    <color name="widget_text_primary">#F4F6FA</color>
+    <color name="widget_text_secondary">#9CA3AF</color>
+    <color name="widget_emerald">#10B981</color>
+    <color name="widget_amber">#F59E0B</color>
+    <color name="widget_rose">#F43F5E</color>
+    <color name="widget_button_bg">#10B981</color>
+    <color name="widget_button_text">#05130D</color>
+</resources>

@@ -1,26 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Zero INTERNET permission: FoldCredit is strictly air-gapped and 100% offline -->
+    <!-- INTERNET is required by Android WebSettings solely to load local synthetic HTTPS origin
+         (https://appassets.androidplatform.net) for Web Crypto PBKDF2/AES-GCM Secure Context.
+         All external requests are strictly blocked by WebViewClient (403) + CSP + networkSecurityConfig. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.FoldCredit">
+
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Native One UI / Android Home Screen Widgets (updatePeriodMillis=0, zero background execution) -->
+        <receiver
+            android:name=".FoldCreditLedgerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_ledger_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ledger_info" />
+        </receiver>
+
+        <receiver
+            android:name=".FoldCreditGuardWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_guard_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_guard_info" />
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"

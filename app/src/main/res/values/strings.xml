@@ -2,4 +2,12 @@
     <string name="app_name">FoldCredit</string>
     <string name="share_calendar_title">Open or Share FoldCredit Export</string>
     <string name="clipboard_label">FoldCredit Reminder</string>
+    <string name="widget_ledger_label">FoldCredit 4x2 Ledger</string>
+    <string name="widget_ledger_desc">Live revolving utilization, next cutoff date, and priority payoff action</string>
+    <string name="widget_guard_label">FoldCredit 2x2 Cap Guard</string>
+    <string name="widget_guard_desc">Compact cover screen utilization guardrail and payoff meter</string>
+    <string name="widget_open_app">Open Ledger</string>
+    <string name="widget_default_cutoff">Open app to sync</string>
+    <string name="widget_default_action">Tap to unlock FoldCredit vault</string>
+    <string name="widget_default_sub">AES-256 air-gapped</string>
 </resources>

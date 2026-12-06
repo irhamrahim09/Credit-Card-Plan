@@ -1,29 +1,145 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B0E14" />
+  <meta name="color-scheme" content="dark light" />
+  <meta id="meta-theme-color" name="theme-color" content="#0B0E14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none';" />
   <link rel="manifest" href="./manifest.json" />
   <title>FoldCredit — Obsidian Ledger (Z Fold 8)</title>
   <style>
-    :root {
+    :root, html.theme-dark {
+      color-scheme: dark;
       --bg-canvas: #0B0E14;
       --bg-surface: #131822;
       --bg-elevated: #1C2331;
+      --bg-elevated-hover: #232B3C;
+      --bg-inset: rgba(11, 14, 20, 0.85);
+      --bg-inset-solid: #0B0E14;
+      --bg-header: rgba(11, 14, 20, 0.94);
+      --bg-hero: linear-gradient(145deg, #131822 0%, #0F141D 100%);
+      --bg-modal-backdrop: rgba(5, 7, 11, 0.85);
+      --bg-crease: linear-gradient(to bottom, #07090D, #161C28, #07090D);
       --border-hairline: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text-primary: #F4F6FA;
+      --text-strong: #FFFFFF;
       --text-secondary: #9CA3AF;
       --text-muted: #6B7280;
       --accent-emerald: #10B981;
+      --accent-emerald-hover: #34D399;
       --accent-amber: #F59E0B;
       --accent-rose: #F43F5E;
       --accent-sky: #38BDF8;
       --accent-violet: #A78BFA;
+      --tone-danger: #FDA4AF;
+      --tone-warn: #FCD34D;
+      --tone-safe: #6EE7B7;
+      --tone-sky: #7DD3FC;
+      --tone-violet: #DDD6FE;
+      --cap-marker: #FFFFFF;
+      --btn-primary-text: #05130D;
+      --pill-active-text: #FFFFFF;
+      --pill-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      --shell-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      --toast-bg: #1C2331;
+      --toast-text: #FFFFFF;
+      --widget-stage-bg: radial-gradient(circle at top right, #16222F, #090C11);
+      --widget-card-bg: rgba(19, 24, 34, 0.96);
+      --widget-card-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      --hinge-line: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not(.theme-dark) {
+        color-scheme: light;
+        --bg-canvas: #F4F7FB;
+        --bg-surface: #FFFFFF;
+        --bg-elevated: #EAF0F7;
+        --bg-elevated-hover: #DCE6F2;
+        --bg-inset: #EEF3F9;
+        --bg-inset-solid: #F8FAFC;
+        --bg-header: rgba(244, 247, 251, 0.94);
+        --bg-hero: linear-gradient(145deg, #FFFFFF 0%, #ECFAF4 100%);
+        --bg-modal-backdrop: rgba(15, 23, 42, 0.45);
+        --bg-crease: linear-gradient(to bottom, #E2E8F0, #CBD5E1, #E2E8F0);
+        --border-hairline: rgba(15, 23, 42, 0.09);
+        --border-strong: rgba(15, 23, 42, 0.18);
+        --text-primary: #0F172A;
+        --text-strong: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+        --accent-emerald: #059669;
+        --accent-emerald-hover: #047857;
+        --accent-amber: #D97706;
+        --accent-rose: #E11D48;
+        --accent-sky: #0284C7;
+        --accent-violet: #7C3AED;
+        --tone-danger: #BE123C;
+        --tone-warn: #B45309;
+        --tone-safe: #047857;
+        --tone-sky: #0369A1;
+        --tone-violet: #6D28D9;
+        --cap-marker: #0F172A;
+        --btn-primary-text: #FFFFFF;
+        --pill-active-text: #0F172A;
+        --pill-active-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+        --shell-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+        --modal-shadow: 0 20px 52px rgba(15, 23, 42, 0.22);
+        --toast-bg: #0F172A;
+        --toast-text: #FFFFFF;
+        --widget-stage-bg: radial-gradient(circle at top right, #DBEAFE, #EFF6FF 52%, #ECFDF5);
+        --widget-card-bg: rgba(255, 255, 255, 0.96);
+        --widget-card-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        --hinge-line: rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    html.theme-light {
+      color-scheme: light;
+      --bg-canvas: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EAF0F7;
+      --bg-elevated-hover: #DCE6F2;
+      --bg-inset: #EEF3F9;
+      --bg-inset-solid: #F8FAFC;
+      --bg-header: rgba(244, 247, 251, 0.94);
+      --bg-hero: linear-gradient(145deg, #FFFFFF 0%, #ECFAF4 100%);
+      --bg-modal-backdrop: rgba(15, 23, 42, 0.45);
+      --bg-crease: linear-gradient(to bottom, #E2E8F0, #CBD5E1, #E2E8F0);
+      --border-hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-primary: #0F172A;
+      --text-strong: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-emerald: #059669;
+      --accent-emerald-hover: #047857;
+      --accent-amber: #D97706;
+      --accent-rose: #E11D48;
+      --accent-sky: #0284C7;
+      --accent-violet: #7C3AED;
+      --tone-danger: #BE123C;
+      --tone-warn: #B45309;
+      --tone-safe: #047857;
+      --tone-sky: #0369A1;
+      --tone-violet: #6D28D9;
+      --cap-marker: #0F172A;
+      --btn-primary-text: #FFFFFF;
+      --pill-active-text: #0F172A;
+      --pill-active-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+      --shell-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+      --modal-shadow: 0 20px 52px rgba(15, 23, 42, 0.22);
+      --toast-bg: #0F172A;
+      --toast-text: #FFFFFF;
+      --widget-stage-bg: radial-gradient(circle at top right, #DBEAFE, #EFF6FF 52%, #ECFDF5);
+      --widget-card-bg: rgba(255, 255, 255, 0.96);
+      --widget-card-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --hinge-line: rgba(15, 23, 42, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -35,12 +151,13 @@
       line-height: 1.45;
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    /* Layered Obsidian Surfaces */
+    /* Layered Adaptive Surfaces */
     .surface-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -52,7 +169,7 @@
       border-radius: 14px;
     }
     .surface-inset {
-      background: rgba(11, 14, 20, 0.85);
+      background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
       border-radius: 12px;
     }
@@ -69,7 +186,7 @@
 
     .btn-primary {
       background: var(--accent-emerald);
-      color: #05130D;
+      color: var(--btn-primary-text);
       font-weight: 700;
       border-radius: 12px;
       padding: 9px 14px;
@@ -78,7 +195,7 @@
       align-items: center;
       gap: 6px;
     }
-    .btn-primary:hover { background: #34D399; }
+    .btn-primary:hover { background: var(--accent-emerald-hover); }
 
     .btn-secondary {
       background: var(--bg-elevated);
@@ -92,12 +209,12 @@
       align-items: center;
       gap: 6px;
     }
-    .btn-secondary:hover { border-color: var(--border-strong); background: #232B3C; }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-elevated-hover); }
 
     /* Form Inputs */
     input[type="text"], input[type="number"], input[type="password"], select {
       width: 100%;
-      background: #0B0E14;
+      background: var(--bg-inset-solid);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
       border-radius: 12px;
@@ -107,7 +224,7 @@
     }
     input:focus, select:focus {
       border-color: var(--accent-emerald);
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
     }
 
     /* Custom Range Slider (25% Magnetic Detent Simulator) */
@@ -116,7 +233,7 @@
       appearance: none;
       width: 100%;
       height: 8px;
-      background: #0B0E14;
+      background: var(--bg-inset-solid);
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       outline: none;
@@ -127,7 +244,7 @@
       height: 22px;
       border-radius: 50%;
       background: var(--accent-emerald);
-      border: 3px solid #0B0E14;
+      border: 3px solid var(--bg-surface);
       box-shadow: 0 0 0 2px var(--accent-emerald);
       cursor: pointer;
     }
@@ -137,7 +254,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 14, 20, 0.94);
+      background: var(--bg-header);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
       padding: 10px 16px;
@@ -177,7 +294,7 @@
       width: 1px;
       height: 100%;
       min-height: 420px;
-      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08), transparent);
+      background: linear-gradient(to bottom, transparent, var(--hinge-line), transparent);
     }
 
     @media (max-width: 960px) {
@@ -195,14 +312,32 @@
       border-radius: 30px;
       margin-top: 12px;
       margin-bottom: 24px;
-      background: #0B0E14;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      background: var(--bg-canvas);
+      box-shadow: var(--shell-shadow);
     }
     .viewport-cover .fold-unfolded-grid {
       grid-template-columns: 1fr;
       gap: 14px;
     }
     .viewport-cover .hinge-gutter { display: none; }
+
+    @media (max-width: 520px) {
+      .app-header {
+        position: static;
+        padding: 10px 12px;
+      }
+      .viewport-shell {
+        padding: 12px;
+      }
+      .viewport-cover {
+        max-width: 100% !important;
+        border: none;
+        border-radius: 0;
+        margin-top: 0;
+        margin-bottom: 12px;
+        box-shadow: none;
+      }
+    }
 
     /* Flex Mode Half-Folded Tabletop Posture */
     .viewport-flex {
@@ -212,7 +347,7 @@
       margin-top: 12px;
       margin-bottom: 24px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      box-shadow: var(--shell-shadow);
     }
     .viewport-flex .fold-unfolded-grid {
       grid-template-columns: 1fr;
@@ -221,7 +356,7 @@
     .viewport-flex .hinge-gutter { display: none; }
     .flex-crease-bar {
       height: 22px;
-      background: linear-gradient(to bottom, #07090D, #161C28, #07090D);
+      background: var(--bg-crease);
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
@@ -256,8 +391,8 @@
     }
     .pill-tab.active {
       background: var(--bg-elevated);
-      color: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      color: var(--pill-active-text);
+      box-shadow: var(--pill-active-shadow);
     }
 
     /* Status Badges (Color + Shape Accessibility) */
@@ -271,17 +406,17 @@
       font-weight: 700;
       letter-spacing: 0.03em;
     }
-    .badge-danger { background: rgba(244, 63, 94, 0.14); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.3); }
-    .badge-warn { background: rgba(245, 158, 11, 0.14); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .badge-safe { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-sky { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
-    .badge-violet { background: rgba(167, 139, 250, 0.14); color: #DDD6FE; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .badge-danger { background: rgba(244, 63, 94, 0.14); color: var(--tone-danger); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .badge-warn { background: rgba(245, 158, 11, 0.14); color: var(--tone-warn); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-safe { background: rgba(16, 185, 129, 0.14); color: var(--tone-safe); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-sky { background: rgba(56, 189, 248, 0.14); color: var(--tone-sky); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-violet { background: rgba(167, 139, 250, 0.14); color: var(--tone-violet); border: 1px solid rgba(167, 139, 250, 0.3); }
 
     /* Dual-State Utilization Gauge */
     .gauge-track {
       position: relative;
       height: 14px;
-      background: #0B0E14;
+      background: var(--bg-inset-solid);
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       overflow: hidden;
@@ -298,12 +433,12 @@
       border-radius: 999px;
       background: repeating-linear-gradient(
         -45deg,
-        rgba(16, 185, 129, 0.52),
-        rgba(16, 185, 129, 0.52) 5px,
-        rgba(16, 185, 129, 0.22) 5px,
-        rgba(16, 185, 129, 0.22) 10px
+        rgba(16, 185, 129, 0.45),
+        rgba(16, 185, 129, 0.45) 5px,
+        rgba(16, 185, 129, 0.18) 5px,
+        rgba(16, 185, 129, 0.18) 10px
       );
-      border-right: 2px solid #34D399;
+      border-right: 2px solid var(--accent-emerald);
       transition: width 0.35s ease;
     }
     .gauge-marker {
@@ -318,8 +453,8 @@
       position: relative;
       height: 48px;
       border-radius: 999px;
-      background: #0B0E14;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--bg-inset-solid);
+      border: 1px solid rgba(16, 185, 129, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -333,7 +468,7 @@
       height: 40px;
       border-radius: 50%;
       background: var(--accent-emerald);
-      color: #05130D;
+      color: var(--btn-primary-text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -348,7 +483,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(5, 7, 11, 0.85);
+      background: var(--bg-modal-backdrop);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -365,7 +500,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+      box-shadow: var(--modal-shadow);
     }
 
     /* Hold-to-Shred Progress Fill */
@@ -375,9 +510,9 @@
       width: 100%;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(244, 63, 94, 0.14);
+      background: rgba(244, 63, 94, 0.12);
       border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #FDA4AF;
+      color: var(--tone-danger);
       font-weight: 700;
       font-size: 12px;
       user-select: none;
@@ -388,7 +523,7 @@
       position: absolute;
       top: 0; left: 0; bottom: 0;
       width: 0%;
-      background: rgba(244, 63, 94, 0.48);
+      background: rgba(244, 63, 94, 0.45);
       pointer-events: none;
     }
 
@@ -399,9 +534,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
-      background: #1C2331;
+      background: var(--toast-bg);
       border: 1px solid var(--border-strong);
-      color: #FFFFFF;
+      color: var(--toast-text);
       padding: 10px 16px;
       border-radius: 14px;
       font-size: 12px;
@@ -409,7 +544,7 @@
       display: none;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       max-width: 92vw;
     }
     .toast-bar.show { display: flex; }
@@ -422,12 +557,13 @@
   <!-- TOP NAVIGATION & GALAXY Z FOLD 8 POSTURE BAR -->
   <header class="app-header">
     <div class="header-inner">
-      <!-- Brand + Encryption Shield -->
+      <!-- Brand + Wallet Icon -->
       <div style="display:flex; align-items:center; gap:10px;">
-        <div style="width:34px; height:34px; border-radius:11px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; color:#10B981;">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 9-7 10-3.5-1-7-5-7-10V7l7-4z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+        <div style="width:34px; height:34px; border-radius:11px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; color:var(--accent-emerald);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1H5a2 2 0 00-2 2V7z"/>
+            <rect x="3" y="8" width="18" height="11" rx="2.5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 13.5h5v3h-5a1.5 1.5 0 010-3z"/>
           </svg>
         </div>
         <div>
@@ -435,7 +571,7 @@
             <span style="font-weight:800; font-size:14px; letter-spacing:-0.01em;">FoldCredit</span>
             <span class="badge badge-safe mono" style="font-size:9px;">AES-256 AIR-GAPPED</span>
           </div>
-          <div style="font-size:10px; color:var(--text-secondary);">Obsidian Ledger • Galaxy Z Fold 8</div>
+          <div style="font-size:10px; color:var(--text-secondary);">Adaptive Ledger • Galaxy Z Fold 8</div>
         </div>
       </div>
 
@@ -500,11 +636,11 @@
           <button class="btn-secondary" onclick="setPosture('unfolded')">← Back to App</button>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; background:radial-gradient(circle at top right, #16222F, #090C11); padding:20px; border-radius:20px; border:1px solid var(--border-strong);">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; background:var(--widget-stage-bg); padding:20px; border-radius:20px; border:1px solid var(--border-strong);">
           <!-- 4x2 Unfolded Widget -->
           <div>
             <div class="mono" style="font-size:10px; color:var(--text-secondary); margin-bottom:6px;">4×2 UNFOLDED INNER WIDGET</div>
-            <div style="background:rgba(19,24,34,0.96); border:1px solid var(--border-strong); border-radius:24px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.6);">
+            <div style="background:var(--widget-card-bg); border:1px solid var(--border-strong); border-radius:24px; padding:16px; box-shadow:var(--widget-card-shadow);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div>
                   <div style="font-size:12px; font-weight:800;">FoldCredit • <span id="w4-prof-name">Primary Vault</span></div>
@@ -526,7 +662,7 @@
           <!-- 2x2 Cover Screen Widget -->
           <div>
             <div class="mono" style="font-size:10px; color:var(--text-secondary); margin-bottom:6px;">2×2 COVER SCREEN WIDGET</div>
-            <div style="max-width:230px; background:rgba(19,24,34,0.96); border:1px solid var(--border-strong); border-radius:24px; padding:16px; box-shadow:0 16px 36px rgba(0,0,0,0.6); display:flex; flex-direction:column; justify-content:space-between; min-height:210px;">
+            <div style="max-width:230px; background:var(--widget-card-bg); border:1px solid var(--border-strong); border-radius:24px; padding:16px; box-shadow:var(--widget-card-shadow); display:flex; flex-direction:column; justify-content:space-between; min-height:210px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span id="w2-cap-title" class="mono" style="font-size:10px; font-weight:800; color:var(--accent-emerald);">25% CAP GUARD</span>
                 <span id="w2-dot" style="width:8px; height:8px; border-radius:50%; background:var(--accent-rose);"></span>
@@ -556,7 +692,7 @@
     <section id="view-dashboard" style="display:grid; gap:16px;">
 
       <!-- PINNED TOP-OF-FOLD HERO: TOTAL REVOLVING UTILIZATION + CASH POOL CONTROLLER -->
-      <div class="surface-card" style="padding:18px; border-color:rgba(16,185,129,0.28); background:linear-gradient(145deg, #131822 0%, #0F141D 100%);">
+      <div class="surface-card" style="padding:18px; border-color:rgba(16,185,129,0.28); background:var(--bg-hero);">
         <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px;">
           <div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
@@ -588,14 +724,14 @@
             <div id="hero-bar-current" class="gauge-fill-current" style="width:0%; background:var(--accent-rose);"></div>
             <div id="hero-bar-projected" class="gauge-fill-projected" style="width:0%;"></div>
             <!-- 9% Prime Tier Marker -->
-            <div class="gauge-marker" style="left:9%; background:#38BDF8;" title="9.0% Prime Score Tier"></div>
+            <div class="gauge-marker" style="left:9%; background:var(--accent-sky);" title="9.0% Prime Score Tier"></div>
             <!-- Active Cap Marker (25% or 8.9%) -->
-            <div id="hero-cap-marker" class="gauge-marker" style="left:25%; background:#FFFFFF;" title="25.0% Utilization Guardrail"></div>
+            <div id="hero-cap-marker" class="gauge-marker" style="left:25%; background:var(--cap-marker);" title="25.0% Utilization Guardrail"></div>
           </div>
           <div class="mono" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:10px; color:var(--text-secondary); margin-top:6px;">
             <span>0%</span>
-            <span style="color:#38BDF8;">▲ 9.0% Prime Tier</span>
-            <span id="hero-cap-label" style="color:#FFFFFF; font-weight:700;">▲ 25.0% Cap ($0 max)</span>
+            <span style="color:var(--accent-sky);">▲ 9.0% Prime Tier</span>
+            <span id="hero-cap-label" style="color:var(--text-strong); font-weight:700;">▲ 25.0% Cap ($0 max)</span>
             <span id="hero-projected-label" style="color:var(--accent-emerald); font-weight:700;">Projected After Plan: 0.0%</span>
           </div>
         </div>
@@ -612,14 +748,14 @@
           <!-- Additional Payoff Needed to Keep Every Card <= Cap -->
           <div class="surface-inset" style="padding:11px 13px;">
             <div style="font-size:10px; color:var(--text-secondary);">Payoff Needed (Per-Card ≤ Cap)</div>
-            <div id="hero-payoff-needed" class="tabular" style="font-size:18px; font-weight:800; color:#FFFFFF; margin-top:2px;">$0</div>
+            <div id="hero-payoff-needed" class="tabular" style="font-size:18px; font-weight:800; color:var(--text-strong); margin-top:2px;">$0</div>
             <div id="hero-breach-count" style="font-size:10px; color:var(--text-muted); margin-top:2px;">0 cards over cap</div>
           </div>
 
           <!-- Monthly Out-of-Pocket Cash Pool Input -->
           <div class="surface-inset" style="padding:11px 13px; border-color:rgba(56,189,248,0.3);">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <label for="input-cash-budget" style="font-size:10px; font-weight:700; color:#7DD3FC;">Out-of-Pocket Cash Pool ($)</label>
+              <label for="input-cash-budget" style="font-size:10px; font-weight:700; color:var(--tone-sky);">Out-of-Pocket Cash Pool ($)</label>
               <span class="mono" style="font-size:9px; color:var(--text-secondary);">BANK BUDGET</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
@@ -792,7 +928,7 @@
 
         <!-- Step 2: Amex NPSL vs Assigned Preset Limit Toggle (Shown when catalog card supports NPSL) -->
         <div id="npsl-toggle-box" class="hidden surface-elevated" style="padding:11px;">
-          <div style="font-size:11px; font-weight:700; color:#DDD6FE; margin-bottom:6px;">2. American Express Spending Limit Mode</div>
+          <div style="font-size:11px; font-weight:700; color:var(--tone-violet); margin-bottom:6px;">2. American Express Spending Limit Mode</div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <label class="surface-inset" style="padding:8px; display:flex; align-items:flex-start; gap:6px; cursor:pointer; font-size:11px;">
               <input type="radio" name="amex-limit-mode" value="npsl" checked onchange="onAmexModeChange()" style="margin-top:2px;" />
@@ -933,7 +1069,7 @@
 
         <!-- 1.5-Second Hold-to-Shred Active Profile Data -->
         <div style="padding:13px; border-radius:14px; background:rgba(244,63,94,0.08); border:1px solid rgba(244,63,94,0.3);">
-          <div style="font-size:12px; font-weight:800; color:#FDA4AF; margin-bottom:4px;">Panic Data Destruction (<span id="shred-prof-label">Primary Vault</span>)</div>
+          <div style="font-size:12px; font-weight:800; color:var(--tone-danger); margin-bottom:4px;">Panic Data Destruction (<span id="shred-prof-label">Primary Vault</span>)</div>
           <p style="font-size:11px; color:var(--text-secondary); margin-bottom:10px;">Hold for 1.5 seconds to permanently shred all encrypted cards, balances, and schedules in this profile.</p>
           <button id="btn-hold-shred" class="shred-btn"
             oncontextmenu="return false;"
@@ -951,7 +1087,7 @@
     // =========================================================================
     // 0. OFFLINE PWA SERVICE WORKER REGISTRATION
     // =========================================================================
-    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !window.FoldCreditAndroid) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
@@ -1647,7 +1783,7 @@
       const isOverCap = plan.totalRevolvingUtil > plan.activeCap || plan.breachingCards.length > 0;
 
       document.getElementById('hero-util-pct').textContent = `${utilPct}%`;
-      document.getElementById('hero-util-pct').style.color = isOverCap ? '#FDA4AF' : '#FFFFFF';
+      document.getElementById('hero-util-pct').style.color = isOverCap ? 'var(--tone-danger)' : 'var(--text-strong)';
       document.getElementById('hero-fraction').textContent =
         `${fmtMoney(plan.totalRevolvingUsed)} used ÷ ${fmtMoney(plan.totalRevolvingLimit)} total revolving limit`;
 
@@ -1729,25 +1865,25 @@
                 </div>
                 <div style="display:flex; gap:4px;">
                   <button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="editCard('${cid}')">Edit</button>
-                  <button class="btn-secondary" style="padding:4px 8px; font-size:11px; color:#FDA4AF;" onclick="deleteCard('${cid}')" aria-label="Remove card">✕</button>
+                  <button class="btn-secondary" style="padding:4px 8px; font-size:11px; color:var(--tone-danger);" onclick="deleteCard('${cid}')" aria-label="Remove card">✕</button>
                 </div>
               </div>
 
               <div style="margin-bottom:8px;">
                 <div class="tabular" style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
                   <span><strong>${fmtMoney(c.currBal)}</strong> <span style="color:var(--text-secondary);">/ ${fmtMoney(c.effectiveLimit)} ${c.isNpsl ? '(Exposure Cap)' : 'Limit'}</span></span>
-                  <span class="mono" style="font-weight:800; color:${breach ? '#FDA4AF' : '#6EE7B7'};">${c.isNpsl ? 'NPSL' : uPct + '%'}</span>
+                  <span class="mono" style="font-weight:800; color:${breach ? 'var(--tone-danger)' : 'var(--tone-safe)'};">${c.isNpsl ? 'NPSL' : uPct + '%'}</span>
                 </div>
                 <div class="gauge-track" style="height:8px;">
                   <div class="gauge-fill-current" style="width:${barW}%; background:${barCol};"></div>
-                  ${!c.isNpsl ? `<div class="gauge-marker" style="left:${plan.activeCap * 100}%; background:#FFFFFF;"></div>` : ''}
+                  ${!c.isNpsl ? `<div class="gauge-marker" style="left:${plan.activeCap * 100}%; background:var(--cap-marker);"></div>` : ''}
                 </div>
               </div>
 
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:11px; color:var(--text-secondary); padding-top:8px; border-top:1px solid var(--border-hairline);">
-                <span>Due: <strong style="color:#FFF;">${fmtDate(c.nextDueDate)}</strong> (Min ${fmtMoney(c.minDue)})</span>
-                <span>${c.usesEom ? 'EOM Close' : 'Close'}: <strong style="color:#FFF;">${fmtDate(c.nextCloseDate)}</strong></span>
-                ${!c.isNpsl && c.excessOver9Pct > 0.5 ? `<span style="color:#7DD3FC;">To reach 9% Prime: <strong>${fmtMoney(c.excessOver9Pct)}</strong></span>` : ''}
+                <span>Due: <strong style="color:var(--text-strong);">${fmtDate(c.nextDueDate)}</strong> (Min ${fmtMoney(c.minDue)})</span>
+                <span>${c.usesEom ? 'EOM Close' : 'Close'}: <strong style="color:var(--text-strong);">${fmtDate(c.nextCloseDate)}</strong></span>
+                ${!c.isNpsl && c.excessOver9Pct > 0.5 ? `<span style="color:var(--tone-sky);">To reach 9% Prime: <strong>${fmtMoney(c.excessOver9Pct)}</strong></span>` : ''}
               </div>
             </article>
           `;
@@ -1770,9 +1906,9 @@
           r.tranches.forEach(t => {
             items.push(`
               <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-emerald);">
-                <div style="font-weight:700; color:#FFFFFF; margin-bottom:2px;">Pay ${sanitize(r.target.meta.name)} using ${sanitize(t.donorName)}</div>
+                <div style="font-weight:700; color:var(--text-strong); margin-bottom:2px;">Pay ${sanitize(r.target.meta.name)} using ${sanitize(t.donorName)}</div>
                 <div style="color:var(--text-secondary); font-size:11px;">
-                  Charge <strong style="color:#FFF;">${fmtMoney(t.totalDonorCharge)}</strong> (includes ${fmtMoney(t.feeAmount)} 4% fee) on <strong style="color:var(--accent-amber);">${fmtDate(t.initiateDate)}</strong>.
+                  Charge <strong style="color:var(--text-strong);">${fmtMoney(t.totalDonorCharge)}</strong> (includes ${fmtMoney(t.feeAmount)} 4% fee) on <strong style="color:var(--accent-amber);">${fmtDate(t.initiateDate)}</strong>.
                   ${t.donorWasDormant ? 'Activates dormant $0 line safely.' : ''}
                   ${t.isDonorNpsl ? 'Amex NPSL shields FICO revolving utilization.' : `Keeps donor at ${t.donorPostUtil.toFixed(1)}%.`}
                 </div>
@@ -1783,7 +1919,7 @@
       } else {
         items.push(`
           <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-emerald);">
-            <div style="font-weight:700; color:#6EE7B7;">Portfolio Optimized — Zero Fee Burn Required</div>
+            <div style="font-weight:700; color:var(--tone-safe);">Portfolio Optimized — Zero Fee Burn Required</div>
             <div style="color:var(--text-secondary); font-size:11px;">Every revolving card is under your ${(plan.activeCap * 100).toFixed(1)}% cap. Direct your ${fmtMoney(appState.cashBudget)} cash pool straight to principal reduction.</div>
           </div>
         `);
@@ -1792,7 +1928,7 @@
       if (plan.netDebtReduction < 0) {
         items.push(`
           <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-rose);">
-            <div style="font-weight:700; color:#FDA4AF;">Snowball Warning: Fee Burn Exceeds Cash Pool</div>
+            <div style="font-weight:700; color:var(--tone-danger);">Snowball Warning: Fee Burn Exceeds Cash Pool</div>
             <div style="color:var(--text-secondary); font-size:11px;">Monthly 4% fees (${fmtMoney(plan.totalFeeBurn)}) exceed your allocated bank cash. Increase cash budget by ${fmtMoney(Math.abs(plan.netDebtReduction) + 25)} to maintain a downward FICO 10T debt trajectory.</div>
           </div>
         `);
@@ -1810,7 +1946,7 @@
           <div class="surface-inset" style="padding:9px 11px;">
             <span class="badge badge-sky mono" style="margin-bottom:4px;">DORMANT LINE CIRCULATION</span>
             <div style="font-size:11px; color:var(--text-secondary);">
-              <strong style="color:#FFF;">${dormantCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> currently at $0. Using this line for straddle-splits or a $15 recurring charge keeps payment history active and prevents issuer inactivity closure.
+              <strong style="color:var(--text-strong);">${dormantCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> currently at $0. Using this line for straddle-splits or a $15 recurring charge keeps payment history active and prevents issuer inactivity closure.
             </div>
           </div>
         `;
@@ -1820,7 +1956,7 @@
           <span class="badge badge-safe mono" style="margin-bottom:4px;">CLI &amp; AZEO SCORE MAXIMIZER</span>
           <div style="font-size:11px; color:var(--text-secondary);">
             ${cliReadyCards.length > 0
-              ? `Prime for soft-pull Credit Limit Increase: <strong style="color:#6EE7B7;">${cliReadyCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> (≤10% util).`
+              ? `Prime for soft-pull Credit Limit Increase: <strong style="color:var(--tone-safe);">${cliReadyCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> (≤10% util).`
               : 'Keep 1 anchor card reporting 1%–9% and all others at $0 before applying for new credit (AZEO method).'}
           </div>
         </div>
@@ -1918,7 +2054,7 @@
         </div>
         <div style="display:flex; justify-content:space-between; gap:8px;">
           <span>${sanitize(donor.meta.name)} Charge (+4% fee = ${fmtMoney(fee)}):</span>
-          <strong class="mono" style="color:#FFF;">${fmtMoney(donorCharge)} (${donor.isNpsl ? 'NPSL' : donorNewUtil.toFixed(1) + '%'})</strong>
+          <strong class="mono" style="color:var(--text-strong);">${fmtMoney(donorCharge)} (${donor.isNpsl ? 'NPSL' : donorNewUtil.toFixed(1) + '%'})</strong>
         </div>
       `;
     }
@@ -1979,13 +2115,13 @@
                       Charge ${sanitize(tr.donorName)} → Pay ${sanitize(t.meta.name)}
                     </div>
                   </div>
-                  <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; cursor:pointer; background:#0B0E14; padding:6px 10px; border-radius:10px; border:1px solid var(--border-strong);">
+                  <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; cursor:pointer; background:var(--bg-inset-solid); padding:6px 10px; border-radius:10px; border:1px solid var(--border-strong);">
                     <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleTranchePaid('${trId}', '${tid}', '${did}', ${tr.payoffAmount}, ${tr.totalDonorCharge})" style="width:15px; height:15px; accent-color:#10B981;" />
                     <span>${isPaid ? '✓ Tranche Paid' : 'Mark Tranche Paid'}</span>
                   </label>
                 </div>
 
-                <div class="tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; background:#0B0E14; padding:9px 11px; border-radius:10px; font-size:11px; margin-bottom:8px;">
+                <div class="tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; background:var(--bg-inset-solid); padding:9px 11px; border-radius:10px; font-size:11px; margin-bottom:8px;">
                   <div><span style="color:var(--text-secondary); display:block;">Initiate Cutoff Date</span><strong style="color:var(--accent-amber);">${fmtDate(tr.initiateDate)}</strong></div>
                   <div><span style="color:var(--text-secondary); display:block;">Pays Target Card</span><strong style="color:var(--accent-emerald);">${fmtMoney(tr.payoffAmount)}</strong></div>
                   <div><span style="color:var(--text-secondary); display:block;">+4.0% Fee Friction</span><strong>+${fmtMoney(tr.feeAmount)}</strong></div>
@@ -1998,8 +2134,8 @@
                   <span class="mono" style="font-size:10px; color:var(--text-muted);">ADD REMINDER WITH SUMMARY NOTE:</span>
                   <div style="display:flex; flex-wrap:wrap; gap:6px;">
                     <button class="btn-secondary" style="font-size:11px; padding:5px 9px;" onclick="downloadSingleTrancheIcs('${tid}', '${trId}')">📅 .ICS File</button>
-                    <a class="btn-secondary" style="font-size:11px; padding:5px 9px; text-decoration:none; color:#7DD3FC;" href="${buildGoogleCalLink(t, tr)}" target="_blank" rel="noopener noreferrer" onclick="openExternalCalLink(event, this.href)">Google Calendar ↗</a>
-                    <button class="btn-secondary" style="font-size:11px; padding:5px 9px; color:#6EE7B7;" onclick="copySamsungReminder('${tid}', '${trId}')">📋 Samsung Reminder Note</button>
+                    <a class="btn-secondary" style="font-size:11px; padding:5px 9px; text-decoration:none; color:var(--tone-sky);" href="${buildGoogleCalLink(t, tr)}" target="_blank" rel="noopener noreferrer" onclick="openExternalCalLink(event, this.href)">Google Calendar ↗</a>
+                    <button class="btn-secondary" style="font-size:11px; padding:5px 9px; color:var(--tone-safe);" onclick="copySamsungReminder('${tid}', '${trId}')">📋 Samsung Reminder Note</button>
                   </div>
                 </div>
               </div>
@@ -2018,14 +2154,14 @@
                 </div>
                 <div class="tabular" style="text-align:right;">
                   <div style="font-size:11px; color:var(--text-secondary);">Total Excess Over Cap</div>
-                  <div style="font-size:18px; font-weight:800; color:#FDA4AF;">${fmtMoney(t.excessOverCap)}</div>
+                  <div style="font-size:18px; font-weight:800; color:var(--tone-danger);">${fmtMoney(t.excessOverCap)}</div>
                 </div>
               </div>
 
               ${tranchesHtml || '<div class="surface-inset" style="padding:10px; font-size:11px; color:var(--text-secondary);">Covered directly by Out-of-Pocket Cash Pool or awaiting donor headroom.</div>'}
 
               ${route.uncoveredShortfall > 0 ? `
-                <div style="padding:9px 12px; border-radius:10px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); font-size:11px; color:#FDA4AF;">
+                <div style="padding:9px 12px; border-radius:10px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); font-size:11px; color:var(--tone-danger);">
                   <strong>${(plan.activeCap * 100).toFixed(1)}% Cap Guardrail Notice:</strong> ${fmtMoney(route.uncoveredShortfall)} cannot be shifted without pushing donor lines above ${(plan.activeCap * 100).toFixed(1)}%. Add cash to your Out-of-Pocket Pool or wait for the next statement cycle.
                 </div>
               ` : ''}
@@ -2055,7 +2191,7 @@
               return `
                 <div class="surface-inset" style="padding:10px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
                   <div>
-                    <strong style="color:#6EE7B7;">✓ Paid ${sanitize(rec.targetName)} (${fmtMoney(rec.payoffAmt)})</strong>
+                    <strong style="color:var(--tone-safe);">✓ Paid ${sanitize(rec.targetName)} (${fmtMoney(rec.payoffAmt)})</strong>
                     <span style="display:block; font-size:10px; color:var(--text-secondary);">Charged ${sanitize(rec.donorName)} ${fmtMoney(rec.donorChargeAmt)} (+4% fee)</span>
                   </div>
                   <button class="btn-secondary" style="font-size:11px; padding:5px 10px;" onclick="undoPaidTranche('${safeKey}')">Undo &amp; Restore</button>
@@ -2065,6 +2201,53 @@
           </div>
         `;
       }
+    }
+
+    function pushNativeWidgetSummary(plan, forceLocked = false) {
+      if (!window.FoldCreditAndroid || typeof window.FoldCreditAndroid.syncWidgetSummary !== 'function') {
+        return;
+      }
+      const locked = forceLocked || !activeCryptoKey;
+      const prof = profiles.find(p => p.id === activeProfileId);
+      const profName = prof ? prof.name : 'Primary Vault';
+      if (locked || !plan) {
+        window.FoldCreditAndroid.syncWidgetSummary(
+          0,
+          25,
+          '$0',
+          'Vault Locked',
+          'Unlock FoldCredit to refresh balances',
+          'Zero-background encrypted storage',
+          profName,
+          false,
+          true
+        );
+        return;
+      }
+      const utilPct = +(plan.totalRevolvingUtil * 100).toFixed(1);
+      const capPct = +(plan.activeCap * 100).toFixed(1);
+      const isOverCap = plan.totalRevolvingUtil > plan.activeCap || plan.breachingCards.length > 0;
+      const firstRoute = plan.straddleRoutes.find(r => r.tranches.length > 0);
+      const cutoffText = firstRoute
+        ? `Cutoff: ${fmtDate(firstRoute.tranches[0].initiateDate)}`
+        : 'All Cutoffs Clear';
+      const headline = firstRoute
+        ? `Pay ${firstRoute.target.meta.name}: ${fmtMoney(firstRoute.tranches[0].payoffAmount)}`
+        : `Every card ≤ ${capPct.toFixed(1)}% utilization`;
+      const subText = firstRoute
+        ? `Via ${firstRoute.tranches[0].donorName} (${fmtMoney(firstRoute.tranches[0].totalDonorCharge)} incl. 4% fee)`
+        : `Safe headroom: ${fmtMoney(plan.totalHeadroomDollars)}`;
+      window.FoldCreditAndroid.syncWidgetSummary(
+        utilPct,
+        capPct,
+        fmtMoney(plan.totalPayoffNeededPerCard),
+        cutoffText,
+        headline,
+        subText,
+        profName,
+        isOverCap,
+        false
+      );
     }
 
     function renderOneUiWidgets(plan) {
@@ -2077,7 +2260,7 @@
         const tr = firstRoute.tranches[0];
         document.getElementById('w4-cutoff').textContent = `Cutoff: ${fmtDate(tr.initiateDate)}`;
         w4Body.innerHTML = `
-          <div style="font-weight:700; color:#FFF;">Pay ${sanitize(firstRoute.target.meta.name)}: ${fmtMoney(tr.payoffAmount)}</div>
+          <div style="font-weight:700; color:var(--text-strong);">Pay ${sanitize(firstRoute.target.meta.name)}: ${fmtMoney(tr.payoffAmount)}</div>
           <div style="font-size:11px; color:var(--text-secondary);">Via ${sanitize(tr.donorName)} (${fmtMoney(tr.totalDonorCharge)} incl. 4% fee)</div>
         `;
         document.getElementById('w2-amount').textContent = fmtMoney(plan.totalPayoffNeededPerCard);
@@ -2096,6 +2279,7 @@
         document.getElementById('w2-bar').style.width = `${Math.min(100, plan.totalRevolvingUtil * 100)}%`;
         document.getElementById('w2-bar').style.background = 'var(--accent-emerald)';
       }
+      pushNativeWidgetSummary(plan, false);
     }
 
     // =========================================================================
@@ -2291,7 +2475,7 @@
       if (!meta) return;
 
       document.getElementById('catalog-meta-preview').innerHTML = `
-        <strong style="color:#FFF;">${sanitize(meta.name)}</strong> • APR: <span class="mono">${sanitize(meta.aprRange)}</span> • Donor Weight: <span class="mono">${meta.donorWeight}</span><br/>
+        <strong style="color:var(--text-strong);">${sanitize(meta.name)}</strong> • APR: <span class="mono">${sanitize(meta.aprRange)}</span> • Donor Weight: <span class="mono">${meta.donorWeight}</span><br/>
         <span style="color:var(--accent-emerald);">${sanitize(meta.quirk)}</span>
       `;
 
@@ -2581,7 +2765,7 @@
               </div>
             </div>
             ${isUnlockedActive
-              ? `<button class="btn-secondary" style="font-size:11px; color:#FCD34D;" onclick="lockActiveVault()">Lock</button>`
+              ? `<button class="btn-secondary" style="font-size:11px; color:var(--tone-warn);" onclick="lockActiveVault()">Lock</button>`
               : `<button class="btn-secondary" style="font-size:11px;" onclick="promptUnlock('${pid}')">Unlock</button>`}
           </div>
         `;
@@ -2596,6 +2780,7 @@
       document.getElementById('toggle-lockdown').checked = false;
       updateHeaderBadge();
       renderAll();
+      pushNativeWidgetSummary(null, true);
       openProfileModal(true);
       if (activeProfileId) promptUnlock(activeProfileId);
       showToast('Vault locked — encryption key cleared from memory');
@@ -2787,6 +2972,36 @@
       return false;
     }
 
+    function applySystemTheme(isDark) {
+      const root = document.documentElement;
+      root.classList.toggle('theme-dark', !!isDark);
+      root.classList.toggle('theme-light', !isDark);
+      const themeMeta = document.getElementById('meta-theme-color');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#0B0E14' : '#F4F7FB');
+      }
+    }
+    window.applySystemTheme = applySystemTheme;
+
+    function initSystemThemeWatcher() {
+      if (typeof window.matchMedia !== 'function') return;
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (!document.documentElement.classList.contains('theme-dark') &&
+          !document.documentElement.classList.contains('theme-light')) {
+        applySystemTheme(mq.matches);
+      }
+      const onThemeChange = e => {
+        if (!window.FoldCreditAndroid) {
+          applySystemTheme(e.matches);
+        }
+      };
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', onThemeChange);
+      } else if (typeof mq.addListener === 'function') {
+        mq.addListener(onThemeChange);
+      }
+    }
+
     function showToast(msg) {
       const bar = document.getElementById('toast-bar');
       document.getElementById('toast-text').textContent = msg;
@@ -2797,6 +3012,7 @@
 
     // Boot Sequence
     window.addEventListener('DOMContentLoaded', () => {
+      initSystemThemeWatcher();
       initSlideToConfirm();
       if (window.innerWidth < 680) setPosture('cover');
       initVaultSystem();
