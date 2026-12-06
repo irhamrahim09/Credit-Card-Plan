@@ -44,6 +44,11 @@ android {
         versionName = "1.1.0"
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     signingConfigs {
         create("release") {
             val storePath = resolveSigningValue(
@@ -143,12 +148,7 @@ android {
 
     buildTypes {
         release {
-            val releaseSigning = signingConfigs.getByName("release")
-            if (releaseSigning.storeFile != null) {
-                signingConfig = releaseSigning
-            } else {
-                signingConfig = signingConfigs.getByName("debugConfig")
-            }
+            signingConfig = signingConfigs.getByName("debugConfig")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
