@@ -1,0 +1,6 @@
+{
+  "name": "FoldCredit",
+  "description": "Air-gapped Obsidian Ledger edition credit utilization, cash pool, and straddle-split planner for Galaxy Z Fold 8",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

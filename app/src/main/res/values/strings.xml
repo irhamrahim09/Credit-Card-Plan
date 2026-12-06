@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FoldCredit</string>
+    <string name="share_calendar_title">Open or Share FoldCredit Export</string>
+    <string name="clipboard_label">FoldCredit Reminder</string>
+</resources>
