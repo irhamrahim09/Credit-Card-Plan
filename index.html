@@ -1200,60 +1200,11 @@
 
     function getSeededDemoState() {
       return {
-        cashBudget: 550,
+        cashBudget: 0,
         loanLockdown: false,
         paidTranches: {},
-        azeoAnchorId: 'seed-citi',
-        cards: [
-          {
-            id: 'seed-cap1',
-            catalogId: 'cap1-vx',
-            limitMode: 'preset',
-            limit: 10000,
-            dueDay: 14,
-            closeDay: 17,
-            minDue: 115,
-            stmtBalance: 3850,
-            currBalance: 4100,
-            defaultCal: true
-          },
-          {
-            id: 'seed-citi',
-            catalogId: 'citi-dc',
-            limitMode: 'preset',
-            limit: 8000,
-            dueDay: 22,
-            closeDay: 25,
-            minDue: 65,
-            stmtBalance: 2200,
-            currBalance: 2350,
-            defaultCal: true
-          },
-          {
-            id: 'seed-chase-dormant',
-            catalogId: 'chase-cfu',
-            limitMode: 'preset',
-            limit: 12000,
-            dueDay: 26,
-            closeDay: 1,
-            minDue: 0,
-            stmtBalance: 0,
-            currBalance: 0,
-            defaultCal: true
-          },
-          {
-            id: 'seed-amex-plat',
-            catalogId: 'amex-plat',
-            limitMode: 'npsl',
-            limit: 4000,
-            dueDay: 20,
-            closeDay: 23,
-            minDue: 450,
-            stmtBalance: 450,
-            currBalance: 450,
-            defaultCal: true
-          }
-        ]
+        azeoAnchorId: null,
+        cards: []
       };
     }
 
@@ -2812,7 +2763,7 @@
         const cipher = localStorage.getItem(getVaultDataKey(prof.id));
         const decrypted = cipher
           ? normalizeState(await decryptPayload(key, cipher))
-          : normalizeState({ cards: [], cashBudget: 500, loanLockdown: false, paidTranches: {} });
+          : normalizeState({ cards: [], cashBudget: 0, loanLockdown: false, paidTranches: {} });
         activeProfileId = prof.id;
         activeCryptoKey = key;
         appState = decrypted;
@@ -2838,7 +2789,7 @@
       const id = 'vault-' + Date.now();
       const salt = bufToB64(crypto.getRandomValues(new Uint8Array(16)));
       const key = await deriveAesKey(pin, salt);
-      const initial = normalizeState({ cards: [], cashBudget: 400, loanLockdown: false, paidTranches: {} });
+      const initial = normalizeState({ cards: [], cashBudget: 0, loanLockdown: false, paidTranches: {} });
       const cipher = await encryptPayload(key, initial);
 
       const palette = ['#38BDF8', '#A78BFA', '#F59E0B', '#10B981'];

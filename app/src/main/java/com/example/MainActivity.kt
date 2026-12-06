@@ -58,6 +58,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            WebView.setWebContentsDebuggingEnabled(true)
+        }
         val initialDark = isNightMode(resources.configuration)
         systemDarkState.value = initialDark
         applyAdaptiveSystemBars(initialDark)
@@ -175,6 +178,10 @@ private fun FoldCreditHostScreen(
             webChromeClient = WebChromeClient()
 
             webViewClient = object : WebViewClient() {
+                override fun onRenderProcessGone(view: WebView?, detail: android.webkit.RenderProcessGoneDetail?): Boolean {
+                    return true
+                }
+
                 override fun onPageFinished(view: WebView, url: String?) {
                     super.onPageFinished(view, url)
                     val darkFlag = (context.resources.configuration.uiMode and
