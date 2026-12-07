@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -52,6 +53,7 @@ import com.example.data.CardSnapshot
 import com.example.data.CatalogCard
 import com.example.data.CreditMath
 import com.example.data.PortfolioSummary
+import com.example.ui.components.TopRightProfileChip
 import com.example.ui.theme.LocalFoldCreditColors
 import com.example.ui.theme.TabularNumberLarge
 import com.example.ui.theme.TabularNumberMedium
@@ -60,94 +62,201 @@ import com.example.ui.theme.TabularNumberSmall
 @Composable
 fun WalletScreen(
     portfolio: PortfolioSummary,
+    userDisplayName: String,
+    onEditProfileClick: () -> Unit,
     onAddCardClick: () -> Unit,
     onLoadSampleClick: () -> Unit,
     onCardClick: (CardSnapshot) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    BoxWithConstraints(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
     ) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 720.dp),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
-        ) {
-            item(key = "wallet_header") {
+        val isExpandedTablet = maxWidth >= 840.dp
+
+        if (isExpandedTablet) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 1240.dp)
+                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                WalletHeaderRow(
+                    portfolio = portfolio,
+                    userDisplayName = userDisplayName,
+                    onEditProfileClick = onEditProfileClick
+                )
+
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalArrangement = Arrangement.spacedBy(22.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.wallet_title),
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        Text(
-                            text = if (portfolio.cards.isEmpty()) {
-                                "Target cap ${CreditMath.formatPercent(portfolio.targetCapPct)}"
-                            } else {
-                                "${portfolio.cards.size} cards • Target cap ${CreditMath.formatPercent(portfolio.targetCapPct)}"
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            item(key = "portfolio_hero") {
-                PortfolioHeroCard(portfolio = portfolio)
-            }
-
-            if (portfolio.cards.isEmpty()) {
-                item(key = "wallet_empty") {
-                    WalletEmptyState(
-                        onAddCardClick = onAddCardClick,
-                        onLoadSampleClick = onLoadSampleClick
-                    )
-                }
-            } else {
-                item(key = "cards_section_title") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                    Column(
+                        modifier = Modifier.width(340.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(
-                            text = stringResource(R.string.wallet_cards_section),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        if (portfolio.overCapCount > 0) {
-                            val ext = LocalFoldCreditColors.current
-                            Text(
-                                text = "${portfolio.overCapCount} over cap",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = ext.danger
-                            )
+                        PortfolioHeroCard(portfolio = portfolio)
+                    }
+
+                    LazyColumn(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 104.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        if (portfolio.cards.isEmpty()) {
+                            item(key = "wallet_empty_tablet") {
+                                WalletEmptyState(
+                                    onAddCardClick = onAddCardClick,
+                                    onLoadSampleClick = onLoadSampleClick
+                                )
+                            }
+                        } else {
+                            item(key = "cards_section_title_tablet") {
+                                WalletCardsSectionHeader(portfolio = portfolio)
+                            }
+                            val pairedCards = portfolio.cards.chunked(2)
+                            items(
+                                items = pairedCards,
+                                key = { pair -> pair.joinToString("_") { it.entity.id.toString() } }
+                            ) { rowPair ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                ) {
+                                    CreditCardTile(
+                                        card = rowPair[0],
+                                        targetCapPct = portfolio.targetCapPct,
+                                        onClick = { onCardClick(rowPair[0]) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    if (rowPair.size > 1) {
+                                        CreditCardTile(
+                                            card = rowPair[1],
+                                            targetCapPct = portfolio.targetCapPct,
+                                            onClick = { onCardClick(rowPair[1]) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    } else {
+                                        Spacer(modifier = Modifier.weight(1f))
+                                    }
+                                }
+                            }
                         }
                     }
                 }
-
-                items(
-                    items = portfolio.cards,
-                    key = { it.entity.id }
-                ) { card ->
-                    CreditCardTile(
-                        card = card,
-                        targetCapPct = portfolio.targetCapPct,
-                        onClick = { onCardClick(card) }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 720.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 104.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                item(key = "wallet_header") {
+                    WalletHeaderRow(
+                        portfolio = portfolio,
+                        userDisplayName = userDisplayName,
+                        onEditProfileClick = onEditProfileClick
                     )
                 }
+
+                item(key = "portfolio_hero") {
+                    PortfolioHeroCard(portfolio = portfolio)
+                }
+
+                if (portfolio.cards.isEmpty()) {
+                    item(key = "wallet_empty") {
+                        WalletEmptyState(
+                            onAddCardClick = onAddCardClick,
+                            onLoadSampleClick = onLoadSampleClick
+                        )
+                    }
+                } else {
+                    item(key = "cards_section_title") {
+                        WalletCardsSectionHeader(portfolio = portfolio)
+                    }
+
+                    items(
+                        items = portfolio.cards,
+                        key = { it.entity.id }
+                    ) { card ->
+                        CreditCardTile(
+                            card = card,
+                            targetCapPct = portfolio.targetCapPct,
+                            onClick = { onCardClick(card) }
+                        )
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun WalletHeaderRow(
+    portfolio: PortfolioSummary,
+    userDisplayName: String,
+    onEditProfileClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.wallet_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Text(
+                text = if (portfolio.cards.isEmpty()) {
+                    "Target cap ${CreditMath.formatPercent(portfolio.targetCapPct)}"
+                } else {
+                    "${portfolio.cards.size} cards • Target cap ${CreditMath.formatPercent(portfolio.targetCapPct)}"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        TopRightProfileChip(
+            displayName = userDisplayName,
+            onClick = onEditProfileClick
+        )
+    }
+}
+
+@Composable
+private fun WalletCardsSectionHeader(portfolio: PortfolioSummary) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.wallet_cards_section),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        if (portfolio.overCapCount > 0) {
+            val ext = LocalFoldCreditColors.current
+            Text(
+                text = "${portfolio.overCapCount} over cap",
+                style = MaterialTheme.typography.labelMedium,
+                color = ext.danger
+            )
         }
     }
 }
@@ -337,7 +446,8 @@ fun MiniCardThumbnail(
 private fun CreditCardTile(
     card: CardSnapshot,
     targetCapPct: Double,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val ext = LocalFoldCreditColors.current
     val statusColor = when {
@@ -365,7 +475,7 @@ private fun CreditCardTile(
             width = 1.dp,
             color = if (card.isOverCap) ext.danger.copy(alpha = 0.35f) else ext.subtleBorder
         ),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .clickable(onClick = onClick)

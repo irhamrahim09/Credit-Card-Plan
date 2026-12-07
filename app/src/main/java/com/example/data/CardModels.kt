@@ -37,7 +37,10 @@ data class CardSnapshot(
     val gracePeriodDays: Int,
     val isInPostCloseGraceWindow: Boolean,
     val nextDueLabel: String,
-    val nextCloseLabel: String
+    val nextCloseLabel: String,
+    val chargeByDateLabel: String,
+    val daysUntilChargeBy: Int,
+    val isChargeWindowUrgent: Boolean
 )
 
 data class PortfolioSummary(
@@ -85,11 +88,13 @@ data class UserPreferences(
     val targetCapPct: Double = 25.0,
     val showWelcomeOnLaunch: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val aiUsage: MonthlyAiUsage = MonthlyAiUsage(monthKey = CreditMath.currentMonthKey())
+    val aiUsage: MonthlyAiUsage = MonthlyAiUsage(monthKey = CreditMath.currentMonthKey()),
+    val userDisplayName: String = ""
 )
 
 object CreditMath {
     private val dateFormatter = SimpleDateFormat("MMM d", Locale.US)
+    private val weekdayDateFormatter = SimpleDateFormat("EEE, MMM d", Locale.US)
     private val monthKeyFormatter = SimpleDateFormat("yyyy-MM", Locale.US)
 
     fun currentMonthKey(nowMillis: Long = System.currentTimeMillis()): String =
@@ -129,8 +134,13 @@ object CreditMath {
         val headroom = if (entity.isNpsl) 0.0 else max(0.0, capAmount - safeBalance)
         val isOverCap = !entity.isNpsl && safeLimit > 0.0 && utilPct > targetCapPct + 0.05
 
-        val (daysDue, dueLabel) = nextOccurrence(entity.dueDay, nowMillis)
-        val (daysClose, closeLabel) = nextOccurrence(entity.closeDay, nowMillis)
+        val (daysDue, dueCalendar, dueLabel) = nextOccurrenceInfo(entity.dueDay, nowMillis)
+        val (daysClose, _, closeLabel) = nextOccurrenceInfo(entity.closeDay, nowMillis)
+        val (daysChargeBy, chargeByLabel, isChargeUrgent) = computeChargeByWindow(
+            dueCalendar = dueCalendar,
+            nowMillis = nowMillis,
+            workingDaysBefore = 2
+        )
         val graceDays = estimateGracePeriodDays(entity.closeDay, entity.dueDay)
         // If due date arrives before the next closing date, the prior statement has already closed
         // and we are currently inside the fresh billing cycle's post-close grace window.
@@ -151,7 +161,10 @@ object CreditMath {
             gracePeriodDays = graceDays,
             isInPostCloseGraceWindow = isPostCloseGraceWindow,
             nextDueLabel = dueLabel,
-            nextCloseLabel = closeLabel
+            nextCloseLabel = closeLabel,
+            chargeByDateLabel = chargeByLabel,
+            daysUntilChargeBy = daysChargeBy,
+            isChargeWindowUrgent = isChargeUrgent
         )
     }
 
@@ -189,15 +202,18 @@ object CreditMath {
         )
     }
 
-    private fun nextOccurrence(dayOfMonth: Int, nowMillis: Long): Pair<Int, String> {
-        val targetDay = dayOfMonth.coerceIn(1, 31)
-        val today = Calendar.getInstance().apply {
-            timeInMillis = nowMillis
+    private fun startOfDayCalendar(millis: Long): Calendar =
+        Calendar.getInstance().apply {
+            timeInMillis = millis
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
+
+    private fun nextOccurrenceInfo(dayOfMonth: Int, nowMillis: Long): Triple<Int, Calendar, String> {
+        val targetDay = dayOfMonth.coerceIn(1, 31)
+        val today = startOfDayCalendar(nowMillis)
         val candidate = Calendar.getInstance().apply {
             timeInMillis = today.timeInMillis
             val maxDayThisMonth = getActualMaximum(Calendar.DAY_OF_MONTH)
@@ -211,7 +227,38 @@ object CreditMath {
         val diffMillis = candidate.timeInMillis - today.timeInMillis
         val diffDays = (diffMillis.toDouble() / 86_400_000.0).roundToLong().toInt().coerceAtLeast(0)
         val label = synchronized(dateFormatter) { dateFormatter.format(candidate.time) }
-        return diffDays to label
+        return Triple(diffDays, candidate, label)
+    }
+
+    /**
+     * Subtracts [workingDaysBefore] business days (Mon-Fri, skipping weekends) from [dueCalendar]
+     * so donor charges clear before the payment deadline.
+     */
+    fun computeChargeByWindow(
+        dueCalendar: Calendar,
+        nowMillis: Long = System.currentTimeMillis(),
+        workingDaysBefore: Int = 2
+    ): Triple<Int, String, Boolean> {
+        val today = startOfDayCalendar(nowMillis)
+        val chargeCal = (dueCalendar.clone() as Calendar)
+        var remaining = workingDaysBefore.coerceAtLeast(0)
+        while (remaining > 0) {
+            chargeCal.add(Calendar.DAY_OF_MONTH, -1)
+            val dow = chargeCal.get(Calendar.DAY_OF_WEEK)
+            if (dow != Calendar.SATURDAY && dow != Calendar.SUNDAY) {
+                remaining--
+            }
+        }
+        val diffMillis = chargeCal.timeInMillis - today.timeInMillis
+        val diffDays = (diffMillis.toDouble() / 86_400_000.0).roundToLong().toInt()
+        val isUrgent = diffDays <= 0
+        val label = if (isUrgent) {
+            val todayFormatted = synchronized(weekdayDateFormatter) { weekdayDateFormatter.format(today.time) }
+            "Today ($todayFormatted)"
+        } else {
+            synchronized(weekdayDateFormatter) { weekdayDateFormatter.format(chargeCal.time) }
+        }
+        return Triple(diffDays.coerceAtLeast(0), label, isUrgent)
     }
 
     fun formatCurrency(amount: Double): String {

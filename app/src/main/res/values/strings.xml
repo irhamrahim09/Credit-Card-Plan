@@ -5,7 +5,7 @@
     <string name="widget_ledger_label">FoldCredit 4x2 Ledger</string>
     <string name="widget_ledger_desc">Live revolving utilization, next cutoff date, and priority payoff action</string>
     <string name="widget_guard_label">FoldCredit 2x2 Cap Guard</string>
-    <string name="widget_guard_desc">Compact cover screen utilization guardrail and payoff meter</string>
+    <string name="widget_guard_desc">Compact home screen utilization guardrail and payoff meter</string>
     <string name="widget_open_app">Open Wallet</string>
     <string name="widget_default_cutoff">Open app to sync</string>
     <string name="widget_default_action">Add your credit cards</string>
@@ -96,6 +96,18 @@
     <string name="settings_data_desc">All balances stay private on your device. Gemini receives card details only when you tap Ask Gemini.</string>
     <string name="settings_clear_data">Clear All Saved Cards</string>
     <string name="settings_clear_confirm_title">Clear all saved cards?</string>
-    <string name="settings_clear_confirm_body">All locally stored credit cards and balances will be permanently removed from this device.</string>
+    <string name="settings_clear_confirm_body">All locally stored credit cards, balances, and temporary caches will be permanently removed from this device.</string>
     <string name="settings_clear_confirm_action">Clear All</string>
+
+    <!-- Local User Profile -->
+    <string name="profile_set_name">Set Name</string>
+    <string name="profile_dialog_title">Your Profile Name</string>
+    <string name="profile_dialog_subtitle">Displayed on the top right of your wallet and home screen widgets. Stored privately on this device.</string>
+    <string name="profile_name_label">Display Name</string>
+    <string name="profile_name_placeholder">e.g. Rahim</string>
+    <string name="profile_save_action">Save Name</string>
+    <string name="profile_section_title">Profile Name</string>
+    <string name="profile_section_desc">Shown in the top-right header across Wallet, Payoff Plan, and Settings.</string>
+    <string name="profile_edit_button">Edit Name</string>
+    <string name="profile_chip_cd">Edit profile name</string>
 </resources>

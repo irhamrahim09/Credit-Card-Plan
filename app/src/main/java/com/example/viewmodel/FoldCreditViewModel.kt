@@ -98,7 +98,7 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
             )
         }
 
-        syncWidgets(portfolio)
+        syncWidgets(portfolio, prefs.userDisplayName)
 
         FoldCreditUiState(
             portfolio = portfolio,
@@ -173,9 +173,16 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
     fun clearAllCards() {
         viewModelScope.launch {
             cardRepository.clearAllCards()
+            clearLocalCaches()
             plannedAmountOverrideFlow.value = null
             _donorAdviceState.value = DonorAdviceUiState.Idle
         }
+    }
+
+    private fun clearLocalCaches() {
+        val app = getApplication<Application>()
+        runCatching { app.cacheDir?.listFiles()?.forEach { it.deleteRecursively() } }
+        runCatching { app.codeCacheDir?.listFiles()?.forEach { it.deleteRecursively() } }
     }
 
     /**
@@ -225,6 +232,10 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
         preferencesStore.setThemeMode(mode)
     }
 
+    fun setUserDisplayName(name: String) {
+        preferencesStore.setUserDisplayName(name)
+    }
+
     fun askGeminiForDonor(targetCard: CardSnapshot, plannedAmount: Double) {
         val freshUsage = preferencesStore.getFreshAiUsage()
         if (freshUsage.isCapReached) {
@@ -241,7 +252,7 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
 
         viewModelScope.launch {
             _donorAdviceState.value = DonorAdviceUiState.Loading(
-                targetCardName = "${targetCard.catalog.issuer} ${targetCard.catalog.name}"
+                targetCardName = targetCard.catalog.displayTitle
             )
             try {
                 val result = geminiDonorRepository.recommendDonor(
@@ -284,7 +295,7 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private fun syncWidgets(portfolio: PortfolioSummary) {
+    private fun syncWidgets(portfolio: PortfolioSummary, userDisplayName: String) {
         val appContext = getApplication<Application>()
         val isEmpty = portfolio.cards.isEmpty()
         val nextCard = portfolio.nextDeadlineCard
@@ -324,7 +335,7 @@ class FoldCreditViewModel(application: Application) : AndroidViewModel(applicati
                 cutoffText = cutoffText,
                 headlineText = headline,
                 subText = subText,
-                profileName = "FoldCredit",
+                profileName = userDisplayName.ifBlank { "FoldCredit" },
                 isOverCap = portfolio.overCapCount > 0 || portfolio.portfolioUtilizationPct > portfolio.targetCapPct,
                 isLocked = false
             )

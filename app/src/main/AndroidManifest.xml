@@ -4,18 +4,31 @@
     <!-- INTERNET is required for on-demand Gemini Donor Card recommendations via Firebase AI Logic. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Full compatibility across all Android phones, foldables, tablets, and large screens -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hasFragileUserData="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:resizeableActivity="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.FoldCredit">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:resizeableActivity="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,7 +37,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Native One UI / Android Home Screen Widgets (updatePeriodMillis=0, zero background execution) -->
+        <!-- Native Android Home Screen Widgets (updatePeriodMillis=0, zero background execution) -->
         <receiver
             android:name=".FoldCreditLedgerWidgetProvider"
             android:exported="true"

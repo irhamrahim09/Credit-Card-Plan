@@ -17,7 +17,16 @@ data class CatalogCard(
     val secondaryColorHex: Long,
     val supportsNpsl: Boolean = false,
     val reportingQuirk: String = "Reports balance on statement closing date"
-)
+) {
+    val displayTitle: String
+        get() = if (name.startsWith(issuer, ignoreCase = true) ||
+            (issuer == "Amex" && name.startsWith("American Express", ignoreCase = true))
+        ) {
+            name
+        } else {
+            "$issuer $name"
+        }
+}
 
 object CardCatalog {
 

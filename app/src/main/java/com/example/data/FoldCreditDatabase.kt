@@ -123,7 +123,8 @@ class UserPreferencesStore(context: Context) {
             targetCapPct = prefs.getFloat(KEY_TARGET_CAP, 25f).toDouble(),
             showWelcomeOnLaunch = prefs.getBoolean(KEY_SHOW_WELCOME, true),
             themeMode = ThemeMode.fromKey(prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.key)),
-            aiUsage = usage
+            aiUsage = usage,
+            userDisplayName = prefs.getString(KEY_USER_DISPLAY_NAME, "")?.trim().orEmpty()
         )
     }
 
@@ -141,6 +142,12 @@ class UserPreferencesStore(context: Context) {
     fun setThemeMode(mode: ThemeMode) {
         prefs.edit().putString(KEY_THEME_MODE, mode.key).apply()
         _preferences.value = _preferences.value.copy(themeMode = mode)
+    }
+
+    fun setUserDisplayName(name: String) {
+        val cleaned = name.trim().take(32)
+        prefs.edit().putString(KEY_USER_DISPLAY_NAME, cleaned).apply()
+        _preferences.value = _preferences.value.copy(userDisplayName = cleaned)
     }
 
     fun setMonthlyBudgetCapUsd(capUsd: Double) {
@@ -215,6 +222,7 @@ class UserPreferencesStore(context: Context) {
         private const val KEY_AI_SPEND_USD = "ai_spend_usd"
         private const val KEY_AI_REQUEST_COUNT = "ai_request_count"
         private const val KEY_AI_TOTAL_TOKENS = "ai_total_tokens"
+        private const val KEY_USER_DISPLAY_NAME = "user_display_name"
 
         const val DEFAULT_AI_BUDGET_CAP_USD = 5.0
         private const val INPUT_COST_PER_TOKEN = 1.25 / 1_000_000.0

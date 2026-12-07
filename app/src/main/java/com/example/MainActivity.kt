@@ -50,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.ai.configureAppCheck
 import com.example.data.CardSnapshot
 import com.example.ui.components.CardPickerAndEditorSheet
+import com.example.ui.components.EditProfileNameDialog
 import com.example.ui.screens.PayoffPlanScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.WalletScreen
@@ -125,6 +126,7 @@ private fun FoldCreditRootApp(
         }
 
         var showCardSheet by rememberSaveable { mutableStateOf(false) }
+        var showProfileDialog by rememberSaveable { mutableStateOf(false) }
         var editingCardId by rememberSaveable { mutableStateOf<Long?>(null) }
         var currentDestination by rememberSaveable { mutableStateOf(AppDestination.WALLET) }
 
@@ -162,7 +164,7 @@ private fun FoldCreditRootApp(
 
                 composable<MainShellRoute> {
                     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                        val useNavigationRail = maxWidth >= 680.dp
+                        val useNavigationRail = maxWidth >= 600.dp
 
                         Scaffold(
                             contentWindowInsets = WindowInsets.safeDrawing,
@@ -249,6 +251,8 @@ private fun FoldCreditRootApp(
                                 when (currentDestination) {
                                     AppDestination.WALLET -> WalletScreen(
                                         portfolio = uiState.portfolio,
+                                        userDisplayName = uiState.preferences.userDisplayName,
+                                        onEditProfileClick = { showProfileDialog = true },
                                         onAddCardClick = {
                                             editingCardId = null
                                             showCardSheet = true
@@ -268,11 +272,13 @@ private fun FoldCreditRootApp(
 
                                     AppDestination.PAYOFF -> PayoffPlanScreen(
                                         portfolio = uiState.portfolio,
+                                        userDisplayName = uiState.preferences.userDisplayName,
                                         selectedTargetCardId = uiState.selectedTargetCardId,
                                         plannedAmount = uiState.plannedAmount,
                                         localDonorPlan = uiState.localDonorPlan,
                                         aiUsage = uiState.preferences.aiUsage,
                                         donorAdviceState = donorAdviceState,
+                                        onEditProfileClick = { showProfileDialog = true },
                                         onSelectTargetCard = { viewModel.selectTargetCard(it) },
                                         onUpdatePlannedAmount = { viewModel.updatePlannedAmount(it) },
                                         onAskGemini = { target, amount ->
@@ -297,6 +303,7 @@ private fun FoldCreditRootApp(
                                     AppDestination.SETTINGS -> SettingsScreen(
                                         preferences = uiState.preferences,
                                         cardCount = uiState.portfolio.cards.size,
+                                        onEditProfileClick = { showProfileDialog = true },
                                         onSelectCapPct = { viewModel.setTargetCapPct(it) },
                                         onSelectMonthlyBudgetCap = { viewModel.setMonthlyBudgetCapUsd(it) },
                                         onSelectThemeMode = { viewModel.setThemeMode(it) },
@@ -314,7 +321,7 @@ private fun FoldCreditRootApp(
                                         onClearAllData = {
                                             viewModel.clearAllCards()
                                             scope.launch {
-                                                snackbarHostState.showSnackbar("All saved cards cleared.")
+                                                snackbarHostState.showSnackbar("All saved cards and local caches cleared.")
                                             }
                                         },
                                         modifier = Modifier.weight(1f)
@@ -365,6 +372,23 @@ private fun FoldCreditRootApp(
                         viewModel.deleteCard(cardId)
                         scope.launch {
                             snackbarHostState.showSnackbar("Card removed.")
+                        }
+                    }
+                )
+            }
+
+            if (showProfileDialog) {
+                EditProfileNameDialog(
+                    currentName = uiState.preferences.userDisplayName,
+                    onDismiss = { showProfileDialog = false },
+                    onSave = { newName ->
+                        viewModel.setUserDisplayName(newName)
+                        showProfileDialog = false
+                        scope.launch {
+                            val trimmed = newName.trim()
+                            snackbarHostState.showSnackbar(
+                                if (trimmed.isNotEmpty()) "Profile updated to $trimmed." else "Profile name cleared."
+                            )
                         }
                     }
                 )
