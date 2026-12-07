@@ -1,5 +1,5 @@
-const CACHE_NAME = 'foldcredit-obsidian-v2';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'foldcredit-obsidian-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './welcome-icon.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- INTERNET is required by Android WebSettings solely to load local synthetic HTTPS origin
-         (https://appassets.androidplatform.net) for Web Crypto PBKDF2/AES-GCM Secure Context.
-         All external requests are strictly blocked by WebViewClient (403) + CSP + networkSecurityConfig. -->
+    <!-- INTERNET is required for on-demand Gemini Donor Card recommendations via Firebase AI Logic. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -15,17 +13,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FoldCredit">
 
-        <meta-data
-            android:name="android.webkit.WebView.EnableSafeBrowsing"
-            android:value="false" />
-        <meta-data
-            android:name="android.webkit.WebView.MetricsOptOut"
-            android:value="true" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

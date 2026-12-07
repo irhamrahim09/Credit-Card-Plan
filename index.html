@@ -148,7 +148,8 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.45;
+      font-size: 14px;
+      line-height: 1.55;
       min-height: 100vh;
       overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -161,17 +162,17 @@
     .surface-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 18px;
+      border-radius: 22px;
     }
     .surface-elevated {
       background: var(--bg-elevated);
       border: 1px solid var(--border-hairline);
-      border-radius: 14px;
+      border-radius: 16px;
     }
     .surface-inset {
       background: var(--bg-inset);
       border: 1px solid var(--border-hairline);
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
     /* Buttons & Interactive Controls */
@@ -179,7 +180,7 @@
       cursor: pointer;
       border: none;
       font-family: inherit;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
     }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
@@ -188,12 +189,14 @@
       background: var(--accent-emerald);
       color: var(--btn-primary-text);
       font-weight: 700;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 12px;
+      border-radius: 14px;
+      padding: 11px 18px;
+      min-height: 44px;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-primary:hover { background: var(--accent-emerald-hover); }
 
@@ -202,12 +205,14 @@
       color: var(--text-primary);
       border: 1px solid var(--border-hairline);
       font-weight: 600;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border-radius: 14px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-elevated-hover); }
 
@@ -217,14 +222,15 @@
       background: var(--bg-inset-solid);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 46px;
+      font-size: 14px;
       outline: none;
     }
     input:focus, select:focus {
       border-color: var(--accent-emerald);
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
     /* Custom Range Slider (25% Magnetic Detent Simulator) */
@@ -232,7 +238,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
+      height: 10px;
       background: var(--bg-inset-solid);
       border-radius: 999px;
       border: 1px solid var(--border-strong);
@@ -240,13 +246,131 @@
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--accent-emerald);
       border: 3px solid var(--bg-surface);
       box-shadow: 0 0 0 2px var(--accent-emerald);
       cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* WELCOME SCREEN (LARGE HERO ICON & BREATHABLE ONBOARDING)              */
+    /* ===================================================================== */
+    .welcome-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 48px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 18%, rgba(16, 185, 129, 0.16), transparent 72%),
+        var(--bg-canvas);
+    }
+    .welcome-card {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      animation: welcomeFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes welcomeFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-icon-halo {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 44px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.45), rgba(56, 189, 248, 0.18) 55%, rgba(16, 185, 129, 0.12));
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(16, 185, 129, 0.28),
+        0 0 48px rgba(16, 185, 129, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .welcome-icon-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #0B0E14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .welcome-hero-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .welcome-hero-icon-svg {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      color: #10B981;
+      background: linear-gradient(145deg, #131822, #0B0E14);
+    }
+    .welcome-pillars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      text-align: left;
+    }
+    .welcome-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+    .welcome-pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .welcome-actions {
+      width: 100%;
+      display: grid;
+      gap: 12px;
+    }
+    .welcome-cta-primary {
+      width: 100%;
+      min-height: 54px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.26);
+    }
+    .welcome-cta-secondary {
+      width: 100%;
+      min-height: 50px;
+      font-size: 14px;
+      border-radius: 16px;
     }
 
     /* Galaxy Z Fold 8 Posture Layouts */
@@ -255,35 +379,73 @@
       top: 0;
       z-index: 40;
       background: var(--bg-header);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 10px 16px;
+      padding: 16px 22px;
     }
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
       display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-row-top {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
+    }
+    .header-row-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      padding: 2px 4px;
+      border-radius: 14px;
+    }
+    .brand-home-btn:hover {
+      opacity: 0.9;
+    }
+    .header-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
     }
+    .posture-scroll-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .posture-scroll-wrap::-webkit-scrollbar { display: none; }
 
     .viewport-shell {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 28px 24px 56px;
       transition: max-width 0.25s ease;
     }
 
-    /* Unfolded 4:3 Split with 24px Armor FlexHinge Dead-Zone */
+    /* Unfolded 4:3 Split with 32px Armor FlexHinge Dead-Zone */
     .fold-unfolded-grid {
       display: grid;
-      grid-template-columns: 1fr 24px 1.15fr;
+      grid-template-columns: 1fr 32px 1.15fr;
       align-items: start;
     }
     .hinge-gutter {
-      width: 24px;
+      width: 32px;
       min-height: 100%;
       display: flex;
       justify-content: center;
@@ -293,49 +455,68 @@
       content: "";
       width: 1px;
       height: 100%;
-      min-height: 420px;
+      min-height: 460px;
       background: linear-gradient(to bottom, transparent, var(--hinge-line), transparent);
     }
 
     @media (max-width: 960px) {
       .fold-unfolded-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 28px;
       }
       .hinge-gutter { display: none; }
     }
 
     /* Cover Screen 10:16 Posture */
     .viewport-cover {
-      max-width: 420px !important;
+      max-width: 440px !important;
       border: 1px solid var(--border-strong);
-      border-radius: 30px;
-      margin-top: 12px;
-      margin-bottom: 24px;
+      border-radius: 32px;
+      margin-top: 18px;
+      margin-bottom: 36px;
+      padding: 22px 20px 44px;
       background: var(--bg-canvas);
       box-shadow: var(--shell-shadow);
     }
     .viewport-cover .fold-unfolded-grid {
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 24px;
     }
     .viewport-cover .hinge-gutter { display: none; }
 
-    @media (max-width: 520px) {
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
       .app-header {
         position: static;
-        padding: 10px 12px;
+        padding: 16px 18px;
       }
       .viewport-shell {
-        padding: 12px;
+        padding: 22px 18px 48px;
       }
       .viewport-cover {
         max-width: 100% !important;
         border: none;
         border-radius: 0;
         margin-top: 0;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
+        padding: 22px 18px 48px;
         box-shadow: none;
+      }
+      .welcome-icon-halo {
+        width: 152px;
+        height: 152px;
+        border-radius: 38px;
+      }
+      .welcome-icon-frame {
+        border-radius: 31px;
+      }
+      .form-two-col {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -344,8 +525,8 @@
       max-width: 920px !important;
       border: 1px solid var(--border-strong);
       border-radius: 28px;
-      margin-top: 12px;
-      margin-bottom: 24px;
+      margin-top: 18px;
+      margin-bottom: 36px;
       overflow: hidden;
       box-shadow: var(--shell-shadow);
     }
@@ -355,39 +536,41 @@
     }
     .viewport-flex .hinge-gutter { display: none; }
     .flex-crease-bar {
-      height: 22px;
+      height: 26px;
       background: var(--bg-crease);
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
+      font-size: 10px;
       letter-spacing: 0.18em;
       color: var(--text-muted);
-      margin: 16px -16px;
+      margin: 24px -24px;
     }
 
     /* Pill Tabs */
     .pill-group {
       display: inline-flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 6px;
     }
     .pill-tab {
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 11px;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       background: transparent;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
+      white-space: nowrap;
     }
     .pill-tab.active {
       background: var(--bg-elevated);
@@ -399,12 +582,12 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 10px;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
     .badge-danger { background: rgba(244, 63, 94, 0.14); color: var(--tone-danger); border: 1px solid rgba(244, 63, 94, 0.3); }
     .badge-warn { background: rgba(245, 158, 11, 0.14); color: var(--tone-warn); border: 1px solid rgba(245, 158, 11, 0.3); }
@@ -415,7 +598,7 @@
     /* Dual-State Utilization Gauge */
     .gauge-track {
       position: relative;
-      height: 14px;
+      height: 16px;
       background: var(--bg-inset-solid);
       border-radius: 999px;
       border: 1px solid var(--border-strong);
@@ -451,7 +634,7 @@
     /* Slide-to-Confirm Thumb Control (Cover Mode) */
     .slide-track {
       position: relative;
-      height: 48px;
+      height: 54px;
       border-radius: 999px;
       background: var(--bg-inset-solid);
       border: 1px solid rgba(16, 185, 129, 0.4);
@@ -463,9 +646,9 @@
     }
     .slide-thumb {
       position: absolute;
-      left: 4px;
-      width: 40px;
-      height: 40px;
+      left: 5px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--accent-emerald);
       color: var(--btn-primary-text);
@@ -488,18 +671,18 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-panel {
       width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
+      max-width: 540px;
+      max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 20px;
+      border-radius: 24px;
+      padding: 26px;
       box-shadow: var(--modal-shadow);
     }
 
@@ -508,13 +691,14 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
+      min-height: 48px;
+      padding: 14px 16px;
+      border-radius: 14px;
       background: rgba(244, 63, 94, 0.12);
       border: 1px solid rgba(244, 63, 94, 0.4);
       color: var(--tone-danger);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
@@ -530,20 +714,20 @@
     /* Toast */
     .toast-bar {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
       background: var(--toast-bg);
       border: 1px solid var(--border-strong);
       color: var(--toast-text);
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 12px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      font-size: 13px;
       font-weight: 600;
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       max-width: 92vw;
     }
@@ -554,89 +738,171 @@
 </head>
 <body>
 
-  <!-- TOP NAVIGATION & GALAXY Z FOLD 8 POSTURE BAR -->
-  <header class="app-header">
-    <div class="header-inner">
-      <!-- Brand + Wallet Icon -->
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div style="width:34px; height:34px; border-radius:11px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; color:var(--accent-emerald);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h12a2 2 0 012 2v1H5a2 2 0 00-2 2V7z"/>
-            <rect x="3" y="8" width="18" height="11" rx="2.5"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 13.5h5v3h-5a1.5 1.5 0 010-3z"/>
-          </svg>
-        </div>
-        <div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-weight:800; font-size:14px; letter-spacing:-0.01em;">FoldCredit</span>
-            <span class="badge badge-safe mono" style="font-size:9px;">AES-256 AIR-GAPPED</span>
+  <!-- ===================================================================== -->
+  <!-- WELCOME SCREEN (LARGE HERO ICON & CALM FIRST-IMPRESSION LANDING)      -->
+  <!-- ===================================================================== -->
+  <section id="view-welcome" class="welcome-screen" aria-label="Welcome to FoldCredit">
+    <div class="welcome-card">
+      <!-- Large Hero Wallet Icon -->
+      <div class="welcome-icon-halo">
+        <div class="welcome-icon-frame">
+          <img
+            src="./welcome-icon.jpg"
+            alt="FoldCredit Wallet Vault Icon"
+            class="welcome-hero-icon-img"
+            onerror="this.style.display='none'; document.getElementById('welcome-hero-icon-svg').style.display='flex';"
+          />
+          <div id="welcome-hero-icon-svg" class="welcome-hero-icon-svg" aria-hidden="true">
+            <svg width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2.5 2.5 0 012.5-2.5h11A2.5 2.5 0 0119 7v1H5.5A2.5 2.5 0 003 10.5V7z"/>
+              <rect x="3" y="8" width="18" height="11.5" rx="3"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 13.5H21v3h-5.5a1.5 1.5 0 010-3z"/>
+            </svg>
           </div>
-          <div style="font-size:10px; color:var(--text-secondary);">Adaptive Ledger • Galaxy Z Fold 8</div>
         </div>
       </div>
 
-      <!-- Page Switcher: Page 1 (Main Dashboard) vs Page 2 (Cards Paying Off) -->
-      <div class="pill-group" role="tablist" aria-label="Application Pages">
-        <button id="tab-page-dashboard" class="pill-tab active" role="tab" aria-selected="true" onclick="switchPage('dashboard')">
-          <span>1. Main Dashboard</span>
+      <!-- Brand Title & Value Proposition -->
+      <div style="display:grid; gap:12px; justify-items:center;">
+        <span class="badge badge-safe mono">AES-256 AIR-GAPPED VAULT</span>
+        <h1 style="font-size:38px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; color:var(--text-strong);">FoldCredit</h1>
+        <p style="font-size:15px; color:var(--text-secondary); max-width:420px; line-height:1.6;">
+          Keep every revolving card under your 25% utilization cap, plan smart straddle-split payoffs, and stay 100% private on your device.
+        </p>
+      </div>
+
+      <!-- 3 Clean Feature Highlights with Generous Breathing Room -->
+      <div class="welcome-pillars">
+        <div class="welcome-pillar">
+          <div class="welcome-pillar-icon" style="background:rgba(16,185,129,0.14); color:var(--accent-emerald);">✓</div>
+          <div style="display:grid; gap:3px;">
+            <div style="font-size:14px; font-weight:700; color:var(--text-strong);">25% &amp; 8.9% Utilization Guardrail</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Instant per-card payoff targets before statement cutoffs.</div>
+          </div>
+        </div>
+        <div class="welcome-pillar">
+          <div class="welcome-pillar-icon" style="background:rgba(56,189,248,0.14); color:var(--accent-sky);">⇄</div>
+          <div style="display:grid; gap:3px;">
+            <div style="font-size:14px; font-weight:700; color:var(--text-strong);">Straddle-Split &amp; Cash Pool Planner</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Allocates bank cash and dormant credit lines without guesswork.</div>
+          </div>
+        </div>
+        <div class="welcome-pillar">
+          <div class="welcome-pillar-icon" style="background:rgba(167,139,250,0.14); color:var(--accent-violet);">🔒</div>
+          <div style="display:grid; gap:3px;">
+            <div style="font-size:14px; font-weight:700; color:var(--text-strong);">Zero-Network Local Encryption</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Encrypted locally with PIN-protected multi-profile vaults.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Entry Actions -->
+      <div class="welcome-actions">
+        <button type="button" class="btn-primary welcome-cta-primary" onclick="enterAppFromWelcome(false)">
+          <span>Open Ledger Dashboard</span>
+          <span aria-hidden="true">→</span>
         </button>
-        <button id="tab-page-payoff" class="pill-tab" role="tab" aria-selected="false" onclick="switchPage('payoff')">
-          <span>2. Cards Paying Off</span>
-          <span id="badge-pending-routes" class="badge badge-warn mono" style="padding:1px 5px; font-size:9px;">0</span>
+        <button type="button" id="welcome-add-card-btn" class="btn-secondary welcome-cta-secondary" onclick="enterAppFromWelcome(true)">
+          <span>+ Register Your First Credit Card</span>
         </button>
       </div>
 
-      <!-- Z Fold 8 4-Posture Switcher -->
-      <div class="pill-group" role="group" aria-label="Z Fold 8 Posture">
-        <button id="posture-unfolded" class="pill-tab active" onclick="setPosture('unfolded')">Unfolded (4:3)</button>
-        <button id="posture-cover" class="pill-tab" onclick="setPosture('cover')">Cover (10:16)</button>
-        <button id="posture-flex" class="pill-tab" onclick="setPosture('flex')">Flex Mode</button>
-        <button id="posture-widget" class="pill-tab" onclick="setPosture('widget')">One UI Widget</button>
+      <!-- Vault Status & Launch Preference -->
+      <div style="display:grid; gap:12px; justify-items:center;">
+        <div id="welcome-vault-status" class="mono" style="font-size:11.5px; color:var(--text-muted);">
+          Active Vault: Primary Vault • Ready
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:9px; font-size:12.5px; color:var(--text-secondary); cursor:pointer; padding:6px 10px;">
+          <input type="checkbox" id="toggle-welcome-launch" checked onchange="toggleShowWelcomeOnLaunch(this.checked)" style="width:16px; height:16px; accent-color:#10B981;" />
+          <span>Show Welcome Screen on launch</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP NAVIGATION & GALAXY Z FOLD 8 POSTURE BAR -->
+  <header id="app-header" class="app-header hidden">
+    <div class="header-inner">
+      <!-- Top Row: Brand + Quick Actions -->
+      <div class="header-row-top">
+        <button type="button" class="brand-home-btn" onclick="openWelcomeScreen()" title="Return to Welcome Screen">
+          <div style="width:40px; height:40px; border-radius:13px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; color:var(--accent-emerald); overflow:hidden;">
+            <img src="./welcome-icon.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';" />
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:800; font-size:16px; letter-spacing:-0.01em;">FoldCredit</span>
+              <span class="badge badge-safe mono" style="font-size:9.5px;">AIR-GAPPED</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">Obsidian Ledger • Galaxy Z Fold 8</div>
+          </div>
+        </button>
+
+        <div class="header-actions-group">
+          <button class="btn-secondary" onclick="openProfileModal()" title="Switch or Lock Encrypted Profile">
+            <span id="header-avatar" style="width:22px; height:22px; border-radius:50%; background:#10B981; color:#05130D; font-weight:800; font-size:11px; display:inline-flex; align-items:center; justify-content:center;">P</span>
+            <span id="header-profile-name" style="max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Primary Vault</span>
+          </button>
+          <button class="btn-primary" onclick="openAddCardModal()">
+            <span>+ Add Card</span>
+          </button>
+          <button class="btn-secondary" onclick="openVaultModal()" title="Security Vault &amp; Offline Install" aria-label="Security Vault" style="min-width:44px; padding:10px 12px;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 018 0v4"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Profile Vault, Add Card, Install -->
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button class="btn-secondary" onclick="openProfileModal()" title="Switch or Lock Encrypted Profile">
-          <span id="header-avatar" style="width:18px; height:18px; border-radius:50%; background:#10B981; color:#05130D; font-weight:800; font-size:10px; display:inline-flex; align-items:center; justify-content:center;">P</span>
-          <span id="header-profile-name" style="max-width:86px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Primary Vault</span>
-        </button>
-        <button class="btn-primary" onclick="openAddCardModal()">
-          <span>+ Add Card</span>
-        </button>
-        <button class="btn-secondary" onclick="openVaultModal()" title="Security Vault &amp; Offline Install" aria-label="Security Vault">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="11" width="16" height="10" rx="2"/>
-            <path d="M8 11V7a4 4 0 018 0v4"/>
-          </svg>
-        </button>
+      <!-- Second Row: Spacious Page Tabs & Posture Rail -->
+      <div class="header-row-nav">
+        <div class="pill-group" role="tablist" aria-label="Application Pages">
+          <button id="tab-page-dashboard" class="pill-tab active" role="tab" aria-selected="true" onclick="switchPage('dashboard')">
+            <span>Main Dashboard</span>
+          </button>
+          <button id="tab-page-payoff" class="pill-tab" role="tab" aria-selected="false" onclick="switchPage('payoff')">
+            <span>Cards Paying Off</span>
+            <span id="badge-pending-routes" class="badge badge-warn mono" style="padding:2px 7px; font-size:10px;">0</span>
+          </button>
+        </div>
+
+        <div class="posture-scroll-wrap">
+          <div class="pill-group" role="group" aria-label="Z Fold 8 Posture">
+            <button id="posture-unfolded" class="pill-tab active" onclick="setPosture('unfolded')">Unfolded 4:3</button>
+            <button id="posture-cover" class="pill-tab" onclick="setPosture('cover')">Cover</button>
+            <button id="posture-flex" class="pill-tab" onclick="setPosture('flex')">Flex Mode</button>
+            <button id="posture-widget" class="pill-tab" onclick="setPosture('widget')">Widgets</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- MAIN VIEWPORT SHELL -->
-  <main id="viewport-shell" class="viewport-shell">
+  <main id="viewport-shell" class="viewport-shell hidden">
 
     <!-- Posture Banner (Shown in Cover or Flex Mode) -->
-    <div id="posture-banner" class="hidden surface-elevated" style="padding:8px 12px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">
+    <div id="posture-banner" class="hidden surface-elevated" style="padding:12px 16px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px;">
       <span id="posture-banner-text" class="mono" style="color:var(--accent-emerald);">Z Fold 8 Cover Screen (10:16 Thumb-Zone)</span>
-      <button onclick="setPosture('unfolded')" style="background:none; color:#38BDF8; font-weight:700; font-size:11px;">Unfold 4:3 →</button>
+      <button onclick="setPosture('unfolded')" style="background:none; color:#38BDF8; font-weight:700; font-size:12px; padding:6px 4px;">Unfold 4:3 →</button>
     </div>
 
     <!-- =================================================================== -->
     <!-- ONE UI HOME SCREEN WIDGET SHOWCASE (POSTURE: 'widget')              -->
     <!-- =================================================================== -->
-    <section id="view-widget" class="hidden" style="display:grid; gap:16px;">
-      <div class="surface-card" style="padding:20px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
-          <div>
-            <span class="badge badge-safe mono">ONE UI 9 HOME SCREEN WIDGETS</span>
-            <h2 style="font-size:16px; font-weight:800; margin-top:4px;">Galaxy Z Fold 8 Live Home Screen Widgets</h2>
-            <p style="font-size:12px; color:var(--text-secondary);">Interactive preview synced to your encrypted active vault.</p>
+    <section id="view-widget" class="hidden" style="display:grid; gap:28px;">
+      <div class="surface-card" style="padding:26px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px;">
+          <div style="display:grid; gap:6px;">
+            <span class="badge badge-safe mono" style="width:fit-content;">ONE UI 9 HOME SCREEN WIDGETS</span>
+            <h2 style="font-size:19px; font-weight:800;">Galaxy Z Fold 8 Live Home Screen Widgets</h2>
+            <p style="font-size:13px; color:var(--text-secondary);">Interactive preview synced to your encrypted active vault.</p>
           </div>
           <button class="btn-secondary" onclick="setPosture('unfolded')">← Back to App</button>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; background:var(--widget-stage-bg); padding:20px; border-radius:20px; border:1px solid var(--border-strong);">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:24px; background:var(--widget-stage-bg); padding:24px; border-radius:22px; border:1px solid var(--border-strong);">
           <!-- 4x2 Unfolded Widget -->
           <div>
             <div class="mono" style="font-size:10px; color:var(--text-secondary); margin-bottom:6px;">4×2 UNFOLDED INNER WIDGET</div>
@@ -689,37 +955,37 @@
     <!-- =================================================================== -->
     <!-- PAGE 1: MAIN DASHBOARD                                              -->
     <!-- =================================================================== -->
-    <section id="view-dashboard" style="display:grid; gap:16px;">
+    <section id="view-dashboard" style="display:grid; gap:28px;">
 
       <!-- PINNED TOP-OF-FOLD HERO: TOTAL REVOLVING UTILIZATION + CASH POOL CONTROLLER -->
-      <div class="surface-card" style="padding:18px; border-color:rgba(16,185,129,0.28); background:var(--bg-hero);">
-        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px;">
-          <div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
-              <span class="mono" style="font-size:11px; font-weight:800; letter-spacing:0.06em; color:var(--accent-emerald);">TOTAL REVOLVING UTILIZATION</span>
+      <div class="surface-card" style="padding:26px; border-color:rgba(16,185,129,0.28); background:var(--bg-hero);">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:24px;">
+          <div style="display:grid; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span class="mono" style="font-size:11.5px; font-weight:800; letter-spacing:0.07em; color:var(--accent-emerald);">TOTAL REVOLVING UTILIZATION</span>
               <span id="hero-status-badge" class="badge badge-safe">✓ ≤ 25.0% SAFE</span>
               <span id="hero-npsl-pill" class="badge badge-violet mono">Amex NPSL: $0 (Excluded from Util %)</span>
             </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:12px;">
-              <span id="hero-util-pct" class="tabular" style="font-size:34px; font-weight:800; letter-spacing:-0.02em;">0.0%</span>
+            <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:14px;">
+              <span id="hero-util-pct" class="tabular" style="font-size:40px; font-weight:800; letter-spacing:-0.025em; line-height:1.05;">0.0%</span>
               <span id="hero-fraction" class="tabular mono" style="font-size:14px; color:var(--text-secondary);">$0 used ÷ $0 total revolving limit</span>
             </div>
           </div>
 
           <!-- 45-Day Loan Lockdown Toggle (Tightens Cap 25.0% -> 8.9%) -->
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <label class="surface-elevated" style="padding:8px 12px; display:flex; align-items:center; gap:8px; cursor:pointer; font-size:11px;">
-              <input type="checkbox" id="toggle-lockdown" onchange="toggleLoanLockdown()" style="width:15px; height:15px; accent-color:#10B981;" />
-              <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+            <label class="surface-elevated" style="padding:12px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; font-size:12.5px;">
+              <input type="checkbox" id="toggle-lockdown" onchange="toggleLoanLockdown()" style="width:18px; height:18px; accent-color:#10B981;" />
+              <div style="display:grid; gap:2px;">
                 <div style="font-weight:700;">45-Day Loan Lockdown</div>
-                <div style="font-size:10px; color:var(--text-secondary);">Tightens cap 25.0% → 8.9%</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">Tightens cap 25.0% → 8.9%</div>
               </div>
             </label>
           </div>
         </div>
 
         <!-- Dual-State Progress Bar: Current Utilization vs Projected Post-Plan Utilization -->
-        <div style="margin-bottom:14px;">
+        <div style="margin-bottom:24px;">
           <div class="gauge-track">
             <div id="hero-bar-current" class="gauge-fill-current" style="width:0%; background:var(--accent-rose);"></div>
             <div id="hero-bar-projected" class="gauge-fill-projected" style="width:0%;"></div>
@@ -728,7 +994,7 @@
             <!-- Active Cap Marker (25% or 8.9%) -->
             <div id="hero-cap-marker" class="gauge-marker" style="left:25%; background:var(--cap-marker);" title="25.0% Utilization Guardrail"></div>
           </div>
-          <div class="mono" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:10px; color:var(--text-secondary); margin-top:6px;">
+          <div class="mono" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:11px; color:var(--text-secondary); margin-top:10px;">
             <span>0%</span>
             <span style="color:var(--accent-sky);">▲ 9.0% Prime Tier</span>
             <span id="hero-cap-label" style="color:var(--text-strong); font-weight:700;">▲ 25.0% Cap ($0 max)</span>
@@ -737,49 +1003,49 @@
         </div>
 
         <!-- 4 Telemetry Metrics + Out-of-Pocket Cash Pool Controller -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:10px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
           <!-- Safe Dollar Headroom Remaining -->
-          <div class="surface-inset" style="padding:11px 13px;">
-            <div style="font-size:10px; color:var(--text-secondary);">Safe Headroom Under Cap</div>
-            <div id="hero-headroom" class="tabular" style="font-size:18px; font-weight:800; color:var(--accent-emerald); margin-top:2px;">$0</div>
-            <div id="hero-over-cap-note" style="font-size:10px; color:var(--text-muted); margin-top:2px;">Across revolving limits</div>
+          <div class="surface-inset" style="padding:16px 18px; display:grid; gap:6px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">Safe Headroom Under Cap</div>
+            <div id="hero-headroom" class="tabular" style="font-size:22px; font-weight:800; color:var(--accent-emerald);">$0</div>
+            <div id="hero-over-cap-note" style="font-size:11.5px; color:var(--text-muted);">Across revolving limits</div>
           </div>
 
           <!-- Additional Payoff Needed to Keep Every Card <= Cap -->
-          <div class="surface-inset" style="padding:11px 13px;">
-            <div style="font-size:10px; color:var(--text-secondary);">Payoff Needed (Per-Card ≤ Cap)</div>
-            <div id="hero-payoff-needed" class="tabular" style="font-size:18px; font-weight:800; color:var(--text-strong); margin-top:2px;">$0</div>
-            <div id="hero-breach-count" style="font-size:10px; color:var(--text-muted); margin-top:2px;">0 cards over cap</div>
+          <div class="surface-inset" style="padding:16px 18px; display:grid; gap:6px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">Payoff Needed (Per-Card ≤ Cap)</div>
+            <div id="hero-payoff-needed" class="tabular" style="font-size:22px; font-weight:800; color:var(--text-strong);">$0</div>
+            <div id="hero-breach-count" style="font-size:11.5px; color:var(--text-muted);">0 cards over cap</div>
           </div>
 
           <!-- Monthly Out-of-Pocket Cash Pool Input -->
-          <div class="surface-inset" style="padding:11px 13px; border-color:rgba(56,189,248,0.3);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <label for="input-cash-budget" style="font-size:10px; font-weight:700; color:var(--tone-sky);">Out-of-Pocket Cash Pool ($)</label>
-              <span class="mono" style="font-size:9px; color:var(--text-secondary);">BANK BUDGET</span>
+          <div class="surface-inset" style="padding:16px 18px; border-color:rgba(56,189,248,0.32); display:grid; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <label for="input-cash-budget" style="font-size:11.5px; font-weight:700; color:var(--tone-sky);">Out-of-Pocket Cash Pool ($)</label>
+              <span class="mono" style="font-size:10px; color:var(--text-secondary);">BANK BUDGET</span>
             </div>
-            <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
-              <input type="number" id="input-cash-budget" min="0" step="25" value="550" oninput="updateCashBudget(this.value)" style="padding:5px 8px; font-size:14px; font-weight:800;" />
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="number" id="input-cash-budget" min="0" step="25" value="0" oninput="updateCashBudget(this.value)" style="padding:8px 12px; min-height:42px; font-size:16px; font-weight:800;" />
             </div>
-            <div id="hero-cash-allocation-note" style="font-size:10px; color:var(--text-secondary); margin-top:4px;">1) Minimums → 2) 4% Fee Offset → 3) Principal</div>
+            <div id="hero-cash-allocation-note" style="font-size:11px; color:var(--text-secondary);">1) Minimums → 2) 4% Fee Offset → 3) Principal</div>
           </div>
 
           <!-- Fee Burn vs Net Debt Reduction Health Meter -->
-          <div class="surface-inset" style="padding:11px 13px;">
-            <div style="font-size:10px; color:var(--text-secondary);">Net Debt Reduction (Cash − 4% Fee)</div>
-            <div id="hero-net-reduction" class="tabular" style="font-size:18px; font-weight:800; color:var(--accent-emerald); margin-top:2px;">+$0</div>
-            <div id="hero-fee-burn" style="font-size:10px; color:var(--text-muted); margin-top:2px;">4% transfer fee friction: $0</div>
+          <div class="surface-inset" style="padding:16px 18px; display:grid; gap:6px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">Net Debt Reduction (Cash − 4% Fee)</div>
+            <div id="hero-net-reduction" class="tabular" style="font-size:22px; font-weight:800; color:var(--accent-emerald);">+$0</div>
+            <div id="hero-fee-burn" style="font-size:11.5px; color:var(--text-muted);">4% transfer fee friction: $0</div>
           </div>
         </div>
       </div>
 
       <!-- COVER MODE THUMB-ZONE SLIDE-TO-CONFIRM HERO (Visible only in Cover 10:16 Posture) -->
-      <div id="cover-thumb-card" class="hidden surface-card" style="padding:16px; border-color:rgba(245,158,11,0.35);">
-        <div class="badge badge-warn mono" style="margin-bottom:6px;">TOP PRIORITY CUTOFF ACTION</div>
-        <h3 id="cover-action-title" style="font-size:15px; font-weight:800;">All Cards Under 25% Cap</h3>
-        <p id="cover-action-desc" style="font-size:12px; color:var(--text-secondary); margin:4px 0 12px;">Your revolving utilization is clean.</p>
+      <div id="cover-thumb-card" class="hidden surface-card" style="padding:22px; border-color:rgba(245,158,11,0.35);">
+        <div class="badge badge-warn mono" style="margin-bottom:10px;">TOP PRIORITY CUTOFF ACTION</div>
+        <h3 id="cover-action-title" style="font-size:17px; font-weight:800;">All Cards Under 25% Cap</h3>
+        <p id="cover-action-desc" style="font-size:13px; color:var(--text-secondary); margin:6px 0 18px;">Your revolving utilization is clean.</p>
         <div id="slide-confirm-track" class="slide-track">
-          <span style="font-size:11px; font-weight:700; color:var(--accent-emerald); pointer-events:none;">Slide to Mark Tranche #1 Paid →</span>
+          <span style="font-size:12.5px; font-weight:700; color:var(--accent-emerald); pointer-events:none;">Slide to Mark Tranche #1 Paid →</span>
           <div id="slide-confirm-thumb" class="slide-thumb">»</div>
         </div>
       </div>
@@ -788,77 +1054,77 @@
       <div id="dashboard-split-grid" class="fold-unfolded-grid">
 
         <!-- LEFT PANE: PRIORITY CARDS TO PAY ON TOP + ADDITIONAL <25% AMOUNTS -->
-        <div style="display:grid; gap:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <div>
-              <h2 style="font-size:14px; font-weight:800;">Priority Cards to Pay First</h2>
-              <p id="priority-subhead" style="font-size:11px; color:var(--text-secondary);">Ranked by Statement Close, Due Date &amp; ≤25.0% Cap Breach</p>
+        <div style="display:grid; gap:18px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:grid; gap:4px;">
+              <h2 style="font-size:17px; font-weight:800;">Priority Cards to Pay First</h2>
+              <p id="priority-subhead" style="font-size:12.5px; color:var(--text-secondary);">Ranked by Statement Close, Due Date &amp; ≤25.0% Cap Breach</p>
             </div>
             <button class="btn-secondary" onclick="switchPage('payoff')">View Straddle Splits →</button>
           </div>
 
-          <div id="dashboard-cards-list" style="display:grid; gap:10px;"></div>
+          <div id="dashboard-cards-list" style="display:grid; gap:16px;"></div>
         </div>
 
-        <!-- ARMOR FLEXHINGE 24PX DEAD-ZONE GUTTER -->
+        <!-- ARMOR FLEXHINGE 32PX DEAD-ZONE GUTTER -->
         <div class="hinge-gutter" aria-hidden="true"></div>
 
         <!-- FLEX MODE CREASE DIVIDER (Visible only in Flex Mode) -->
         <div id="flex-crease-divider" class="hidden flex-crease-bar">GALAXY Z FOLD 8 • FLEX MODE HINGE</div>
 
         <!-- RIGHT PANE: LOCAL AI STRATEGY ENGINE + CREDIT GROWTH HYGIENE + 25% MAGNETIC SIMULATOR -->
-        <div style="display:grid; gap:14px;">
+        <div style="display:grid; gap:22px;">
 
           <!-- Local Deterministic AI Strategy Feed (<2ms, Zero Network) -->
-          <div class="surface-card" style="padding:16px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <div style="display:flex; align-items:center; gap:7px;">
-                <span class="badge badge-sky mono">LOCAL AI ENGINE • &lt;2MS</span>
-                <h3 style="font-size:13px; font-weight:800;">Smart Credit &amp; Float Recommendations</h3>
+          <div class="surface-card" style="padding:22px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+              <div style="display:grid; gap:6px;">
+                <span class="badge badge-sky mono" style="width:fit-content;">LOCAL STRATEGY ENGINE • &lt;2MS</span>
+                <h3 style="font-size:16px; font-weight:800;">Smart Credit &amp; Float Recommendations</h3>
               </div>
             </div>
-            <div id="ai-recommendations-feed" style="display:grid; gap:9px; font-size:12px;"></div>
+            <div id="ai-recommendations-feed" style="display:grid; gap:14px; font-size:13px;"></div>
           </div>
 
           <!-- Credit Growth & Hygiene Engine (Dormant Circulation, CLI Readiness, AZEO Anchor) -->
-          <div class="surface-card" style="padding:16px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <h3 style="font-size:13px; font-weight:800;">Credit Growth &amp; Hygiene Signals</h3>
-              <span class="mono" style="font-size:10px; color:var(--accent-emerald);">FICO 8 + 10T TRAJECTORY</span>
+          <div class="surface-card" style="padding:22px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+              <h3 style="font-size:16px; font-weight:800;">Credit Growth &amp; Hygiene Signals</h3>
+              <span class="mono" style="font-size:10.5px; color:var(--accent-emerald);">FICO 8 + 10T TRAJECTORY</span>
             </div>
-            <div id="credit-growth-list" style="display:grid; gap:8px; font-size:12px;"></div>
+            <div id="credit-growth-list" style="display:grid; gap:14px; font-size:13px;"></div>
           </div>
 
           <!-- Interactive 25.0% Magnetic Detent What-If Simulator -->
-          <div class="surface-card" style="padding:16px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-              <div>
-                <h3 id="sim-title" style="font-size:13px; font-weight:800;">25.0% Magnetic Detent Simulator</h3>
-                <p style="font-size:11px; color:var(--text-secondary);">Test shifting balance to a dormant donor card (+4% fee)</p>
+          <div class="surface-card" style="padding:22px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px;">
+              <div style="display:grid; gap:4px;">
+                <h3 id="sim-title" style="font-size:16px; font-weight:800;">25.0% Magnetic Detent Simulator</h3>
+                <p style="font-size:12.5px; color:var(--text-secondary);">Test shifting balance to a dormant donor card (+4% fee)</p>
               </div>
               <span id="sim-lock-badge" class="badge badge-safe mono">≤25.0% LOCKED</span>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div class="form-two-col" style="margin-bottom:18px;">
               <div>
-                <label for="sim-target-select" style="font-size:10px; color:var(--text-secondary); display:block; margin-bottom:3px;">Target Card to Pay</label>
+                <label for="sim-target-select" style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">Target Card to Pay</label>
                 <select id="sim-target-select" onchange="onSimCardChange()"></select>
               </div>
               <div>
-                <label for="sim-donor-select" style="font-size:10px; color:var(--text-secondary); display:block; margin-bottom:3px;">Dormant / Donor Card</label>
+                <label for="sim-donor-select" style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">Dormant / Donor Card</label>
                 <select id="sim-donor-select" onchange="onSimCardChange()"></select>
               </div>
             </div>
 
-            <div style="margin-bottom:8px;">
-              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px;">
-                <span>Simulated Payoff Amount:</span>
-                <strong id="sim-amount-label" class="tabular" style="color:var(--accent-emerald);">$0</strong>
+            <div style="margin-bottom:18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:10px;">
+                <span style="color:var(--text-secondary);">Simulated Payoff Amount:</span>
+                <strong id="sim-amount-label" class="tabular" style="font-size:16px; color:var(--accent-emerald);">$0</strong>
               </div>
               <input type="range" id="sim-slider" min="0" max="1000" step="10" value="0" oninput="updateSimulator()" />
             </div>
 
-            <div id="sim-results-box" class="surface-inset" style="padding:10px 12px; font-size:11px; display:grid; gap:4px;"></div>
+            <div id="sim-results-box" class="surface-inset" style="padding:14px 16px; font-size:12.5px; display:grid; gap:8px;"></div>
           </div>
 
         </div>
@@ -868,29 +1134,29 @@
     <!-- =================================================================== -->
     <!-- PAGE 2: CARDS PAYING OFF (CUTOFF AMOUNTS, DATES & STRADDLE SPLITS)  -->
     <!-- =================================================================== -->
-    <section id="view-payoff" class="hidden" style="display:grid; gap:16px;">
+    <section id="view-payoff" class="hidden" style="display:grid; gap:26px;">
 
       <!-- Top Summary & Batch Calendar Export -->
-      <div class="surface-card" style="padding:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-        <div>
-          <span class="badge badge-warn mono">STRADDLE-SPLIT &amp; DORMANT ROTATION SCHEDULE</span>
-          <h2 style="font-size:16px; font-weight:800; margin-top:4px;">Cards Paying Off — Cutoff Amounts &amp; Tranche Dates</h2>
-          <p style="font-size:12px; color:var(--text-secondary);">Splits payoffs across donor statement closing dates (with 4-day blackout window &amp; 2-working-day settlement) while allocating your out-of-pocket cash pool in strict priority order.</p>
+      <div class="surface-card" style="padding:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+        <div style="display:grid; gap:6px; max-width:720px;">
+          <span class="badge badge-warn mono" style="width:fit-content;">STRADDLE-SPLIT &amp; DORMANT ROTATION SCHEDULE</span>
+          <h2 style="font-size:19px; font-weight:800;">Cards Paying Off — Cutoff Amounts &amp; Tranche Dates</h2>
+          <p style="font-size:13px; color:var(--text-secondary);">Splits payoffs across donor statement closing dates (with 4-day blackout window &amp; 2-working-day settlement) while allocating your out-of-pocket cash pool in strict priority order.</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn-secondary" onclick="switchPage('dashboard')">← Main Dashboard</button>
           <button class="btn-primary" onclick="downloadAllIcs()">📅 Export All Reminders (.ICS)</button>
         </div>
       </div>
 
       <!-- Out-of-Pocket Cash Allocation Breakdown Card -->
-      <div id="cash-allocation-card" class="surface-card" style="padding:16px;"></div>
+      <div id="cash-allocation-card" class="surface-card" style="padding:24px;"></div>
 
       <!-- Cutoff Matrix & Pre-Close / Post-Close Tranche Execution Cards -->
-      <div id="payoff-routes-container" style="display:grid; gap:14px;"></div>
+      <div id="payoff-routes-container" style="display:grid; gap:22px;"></div>
 
       <!-- Executed / Completed Tranches History (Undoable Toggle) -->
-      <div id="completed-tranches-container" class="hidden surface-card" style="padding:16px; display:grid; gap:10px;"></div>
+      <div id="completed-tranches-container" class="hidden surface-card" style="padding:24px; display:grid; gap:16px;"></div>
 
     </section>
 
@@ -898,7 +1164,7 @@
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast-bar" class="toast-bar" role="status" aria-live="polite">
-    <span id="toast-dot" style="width:8px; height:8px; border-radius:50%; background:var(--accent-emerald);"></span>
+    <span id="toast-dot" style="width:9px; height:9px; border-radius:50%; background:var(--accent-emerald);"></span>
     <span id="toast-text">Saved locally</span>
   </div>
 
@@ -907,93 +1173,93 @@
   <!-- ===================================================================== -->
   <div id="modal-add-card" class="modal-backdrop">
     <div class="modal-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-hairline); margin-bottom:14px;">
-        <div>
-          <h3 id="card-modal-title" style="font-size:15px; font-weight:800;">Register Personal Card from Catalog</h3>
-          <p style="font-size:11px; color:var(--text-secondary);">Select from verified 20-card U.S. catalog • Due Date first</p>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border-hairline); margin-bottom:20px;">
+        <div style="display:grid; gap:4px;">
+          <h3 id="card-modal-title" style="font-size:17px; font-weight:800;">Register Personal Card from Catalog</h3>
+          <p style="font-size:12.5px; color:var(--text-secondary);">Select from verified 20-card U.S. catalog • Due Date first</p>
         </div>
-        <button class="btn-secondary" onclick="closeAddCardModal()" style="padding:5px 9px;" aria-label="Close">✕</button>
+        <button class="btn-secondary" onclick="closeAddCardModal()" style="min-width:42px; min-height:42px; padding:8px 12px;" aria-label="Close">✕</button>
       </div>
 
-      <form onsubmit="handleSaveCard(event)" style="display:grid; gap:12px;">
+      <form onsubmit="handleSaveCard(event)" style="display:grid; gap:18px;">
         <input type="hidden" id="form-card-id" />
 
         <!-- Step 1: Searchable Catalog-Only Selector -->
-        <div>
-          <label for="catalog-search-input" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">1. Search &amp; Select Credit Card (Catalog Only)</label>
-          <input type="text" id="catalog-search-input" placeholder="Search e.g. Amex Platinum, Chase Freedom, Venture X..." oninput="filterCatalogOptions()" style="margin-bottom:6px;" />
-          <select id="catalog-select" size="4" onchange="onCatalogSelect()" required style="height:105px; padding:6px;"></select>
-          <div id="catalog-meta-preview" class="surface-inset" style="padding:9px 11px; margin-top:6px; font-size:11px; color:var(--text-secondary);"></div>
+        <div style="display:grid; gap:8px;">
+          <label for="catalog-search-input" style="font-size:12.5px; font-weight:700;">1. Search &amp; Select Credit Card (Catalog Only)</label>
+          <input type="text" id="catalog-search-input" placeholder="Search e.g. Amex Platinum, Chase Freedom, Venture X..." oninput="filterCatalogOptions()" />
+          <select id="catalog-select" size="4" onchange="onCatalogSelect()" required style="height:124px; padding:8px;"></select>
+          <div id="catalog-meta-preview" class="surface-inset" style="padding:12px 14px; font-size:12px; color:var(--text-secondary);"></div>
         </div>
 
         <!-- Step 2: Amex NPSL vs Assigned Preset Limit Toggle (Shown when catalog card supports NPSL) -->
-        <div id="npsl-toggle-box" class="hidden surface-elevated" style="padding:11px;">
-          <div style="font-size:11px; font-weight:700; color:var(--tone-violet); margin-bottom:6px;">2. American Express Spending Limit Mode</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <label class="surface-inset" style="padding:8px; display:flex; align-items:flex-start; gap:6px; cursor:pointer; font-size:11px;">
-              <input type="radio" name="amex-limit-mode" value="npsl" checked onchange="onAmexModeChange()" style="margin-top:2px;" />
-              <div>
+        <div id="npsl-toggle-box" class="hidden surface-elevated" style="padding:16px; display:grid; gap:10px;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--tone-violet);">2. American Express Spending Limit Mode</div>
+          <div class="form-two-col">
+            <label class="surface-inset" style="padding:12px; display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12px;">
+              <input type="radio" name="amex-limit-mode" value="npsl" checked onchange="onAmexModeChange()" style="margin-top:3px; width:16px; height:16px;" />
+              <div style="display:grid; gap:3px;">
                 <strong>No Preset Spending Limit</strong>
-                <div style="font-size:10px; color:var(--text-secondary);">Excluded from FICO Util % denominator</div>
+                <div style="font-size:11px; color:var(--text-secondary);">Excluded from FICO Util % denominator</div>
               </div>
             </label>
-            <label class="surface-inset" style="padding:8px; display:flex; align-items:flex-start; gap:6px; cursor:pointer; font-size:11px;">
-              <input type="radio" name="amex-limit-mode" value="preset" onchange="onAmexModeChange()" style="margin-top:2px;" />
-              <div>
+            <label class="surface-inset" style="padding:12px; display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12px;">
+              <input type="radio" name="amex-limit-mode" value="preset" onchange="onAmexModeChange()" style="margin-top:3px; width:16px; height:16px;" />
+              <div style="display:grid; gap:3px;">
                 <strong>Provider-Assigned Limit</strong>
-                <div style="font-size:10px; color:var(--text-secondary);">Enforces strict ≤25% limit cap</div>
+                <div style="font-size:11px; color:var(--text-secondary);">Enforces strict ≤25% limit cap</div>
               </div>
             </label>
           </div>
         </div>
 
         <!-- Step 3: Payment Due Day FIRST -> Auto-Derived Statement Closing Day -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div>
-            <label for="form-due-day" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">3. Payment Due Day (1–31) *</label>
+        <div class="form-two-col">
+          <div style="display:grid; gap:6px;">
+            <label for="form-due-day" style="font-size:12.5px; font-weight:700;">3. Payment Due Day (1–31) *</label>
             <input type="number" id="form-due-day" min="1" max="31" required placeholder="e.g. 18" oninput="autoDeriveClosingDay()" />
-            <span style="font-size:10px; color:var(--text-muted);">Entered first to protect grace period</span>
+            <span style="font-size:11px; color:var(--text-muted);">Entered first to protect grace period</span>
           </div>
-          <div>
-            <label for="form-close-day" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Derived Statement Close Day</label>
+          <div style="display:grid; gap:6px;">
+            <label for="form-close-day" style="font-size:12.5px; font-weight:700;">Derived Statement Close Day</label>
             <input type="number" id="form-close-day" min="1" max="31" required placeholder="Auto-derived" />
-            <span style="font-size:10px; color:var(--accent-emerald);">CARD Act ~25-day grace window</span>
+            <span style="font-size:11px; color:var(--accent-emerald);">CARD Act ~25-day grace window</span>
           </div>
         </div>
 
         <!-- Step 4: Credit Limit (or Personal Exposure Cap) & Minimum Payment Due -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div>
-            <label id="label-credit-limit" for="form-limit" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Credit Limit ($) *</label>
+        <div class="form-two-col">
+          <div style="display:grid; gap:6px;">
+            <label id="label-credit-limit" for="form-limit" style="font-size:12.5px; font-weight:700;">Credit Limit ($) *</label>
             <input type="number" id="form-limit" min="100" step="1" required placeholder="10000" />
           </div>
-          <div>
-            <label for="form-min-due" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Minimum Payment Due ($)</label>
+          <div style="display:grid; gap:6px;">
+            <label for="form-min-due" style="font-size:12.5px; font-weight:700;">Minimum Payment Due ($)</label>
             <input type="number" id="form-min-due" min="0" step="1" placeholder="35" />
           </div>
         </div>
 
         <!-- Step 5: Statement Balance Due vs Current Balance -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div>
-            <label for="form-stmt-balance" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Statement Balance Due ($)</label>
+        <div class="form-two-col">
+          <div style="display:grid; gap:6px;">
+            <label for="form-stmt-balance" style="font-size:12.5px; font-weight:700;">Statement Balance Due ($)</label>
             <input type="number" id="form-stmt-balance" min="0" step="0.01" placeholder="1200" />
-            <span style="font-size:10px; color:var(--text-muted);">Last cut balance (interest check)</span>
+            <span style="font-size:11px; color:var(--text-muted);">Last cut balance (interest check)</span>
           </div>
-          <div>
-            <label for="form-curr-balance" style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Current Total Balance ($) *</label>
+          <div style="display:grid; gap:6px;">
+            <label for="form-curr-balance" style="font-size:12.5px; font-weight:700;">Current Total Balance ($) *</label>
             <input type="number" id="form-curr-balance" min="0" step="0.01" required placeholder="0 for dormant" />
-            <span style="font-size:10px; color:var(--text-muted);">Live balance ($0 = Dormant line)</span>
+            <span style="font-size:11px; color:var(--text-muted);">Live balance ($0 = Dormant line)</span>
           </div>
         </div>
 
         <!-- Default Calendar/Reminder Opt-in -->
-        <label class="surface-inset" style="padding:9px 11px; display:flex; align-items:center; gap:8px; font-size:11px; cursor:pointer;">
-          <input type="checkbox" id="form-default-cal" checked style="width:15px; height:15px; accent-color:#10B981;" />
+        <label class="surface-inset" style="padding:13px 15px; display:flex; align-items:center; gap:12px; font-size:12.5px; cursor:pointer;">
+          <input type="checkbox" id="form-default-cal" checked style="width:17px; height:17px; accent-color:#10B981; flex-shrink:0;" />
           <span>Queue Calendar / Samsung Reminder prompt by default when this card requires a cutoff transfer</span>
         </label>
 
-        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid var(--border-hairline);">
+        <div style="display:flex; justify-content:flex-end; gap:12px; padding-top:16px; border-top:1px solid var(--border-hairline);">
           <button type="button" class="btn-secondary" onclick="closeAddCardModal()">Cancel</button>
           <button type="submit" id="btn-save-card" class="btn-primary">Encrypt &amp; Save Card</button>
         </div>
@@ -1005,35 +1271,35 @@
   <!-- MODAL 2: ENCRYPTED MULTI-PROFILE VAULT SWITCHER & PIN UNLOCK          -->
   <!-- ===================================================================== -->
   <div id="modal-profiles" class="modal-backdrop">
-    <div class="modal-panel" style="max-width:440px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-hairline); margin-bottom:14px;">
-        <div>
-          <h3 style="font-size:15px; font-weight:800;">Encrypted Multi-Profile Vaults</h3>
-          <p style="font-size:11px; color:var(--text-secondary);">PBKDF2-SHA256 (150k) + AES-256-GCM • Complete isolation</p>
+    <div class="modal-panel" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border-hairline); margin-bottom:20px;">
+        <div style="display:grid; gap:4px;">
+          <h3 style="font-size:17px; font-weight:800;">Encrypted Multi-Profile Vaults</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">PBKDF2-SHA256 (150k) + AES-256-GCM • Complete isolation</p>
         </div>
-        <button id="btn-close-profile-modal" class="btn-secondary" onclick="closeProfileModal()" style="padding:5px 9px;" aria-label="Close">✕</button>
+        <button id="btn-close-profile-modal" class="btn-secondary" onclick="closeProfileModal()" style="min-width:42px; min-height:42px; padding:8px 12px;" aria-label="Close">✕</button>
       </div>
 
-      <div id="profiles-list-container" style="display:grid; gap:8px; margin-bottom:14px;"></div>
+      <div id="profiles-list-container" style="display:grid; gap:12px; margin-bottom:20px;"></div>
 
       <!-- PIN Unlock Drawer -->
-      <div id="pin-unlock-box" class="hidden surface-elevated" style="padding:14px; margin-bottom:14px; border-color:rgba(16,185,129,0.45);">
-        <div style="font-size:12px; font-weight:700; margin-bottom:8px;">Unlock <span id="pin-unlock-name" style="color:var(--accent-emerald);">Vault</span> <span id="pin-demo-hint" style="color:var(--text-muted); font-weight:500;">(Default Primary PIN: 1234)</span></div>
-        <div style="display:flex; gap:8px;">
+      <div id="pin-unlock-box" class="hidden surface-elevated" style="padding:18px; margin-bottom:20px; border-color:rgba(16,185,129,0.45); display:grid; gap:12px;">
+        <div style="font-size:13px; font-weight:700;">Unlock <span id="pin-unlock-name" style="color:var(--accent-emerald);">Vault</span> <span id="pin-demo-hint" style="color:var(--text-muted); font-weight:500;">(Default Primary PIN: 1234)</span></div>
+        <div style="display:flex; gap:10px;">
           <input type="password" id="pin-unlock-input" maxlength="6" inputmode="numeric" placeholder="Enter PIN" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyProfilePin();}" style="text-align:center; letter-spacing:0.3em; font-weight:800;" />
           <button type="button" class="btn-primary" onclick="verifyProfilePin()">Unlock</button>
         </div>
-        <div id="pin-unlock-error" class="hidden" style="font-size:11px; color:var(--accent-rose); margin-top:6px;">Invalid PIN — decryption key rejected.</div>
+        <div id="pin-unlock-error" class="hidden" style="font-size:12px; color:var(--accent-rose);">Invalid PIN — decryption key rejected.</div>
       </div>
 
       <!-- Create New Isolated Profile -->
-      <form onsubmit="handleCreateProfile(event)" style="padding-top:12px; border-top:1px solid var(--border-hairline); display:grid; gap:10px;">
-        <div style="font-size:11px; font-weight:800; color:var(--text-secondary);">+ CREATE NEW ISOLATED VAULT</div>
-        <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:8px;">
+      <form onsubmit="handleCreateProfile(event)" style="padding-top:18px; border-top:1px solid var(--border-hairline); display:grid; gap:14px;">
+        <div style="font-size:12px; font-weight:800; color:var(--text-secondary); letter-spacing:0.04em;">+ CREATE NEW ISOLATED VAULT</div>
+        <div class="form-two-col">
           <input type="text" id="new-prof-name" required maxlength="32" placeholder="Profile Name" />
           <input type="password" id="new-prof-pin" required minlength="4" maxlength="6" inputmode="numeric" placeholder="4–6 Digit PIN *" />
         </div>
-        <button type="submit" class="btn-primary" style="justify-content:center;">Create Encrypted Profile</button>
+        <button type="submit" class="btn-primary" style="width:100%;">Create Encrypted Profile</button>
       </form>
     </div>
   </div>
@@ -1042,35 +1308,35 @@
   <!-- MODAL 3: SECURITY VAULT, OFFLINE Z FOLD 8 INSTALL & HOLD-TO-SHRED     -->
   <!-- ===================================================================== -->
   <div id="modal-vault" class="modal-backdrop">
-    <div class="modal-panel" style="max-width:460px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-hairline); margin-bottom:14px;">
-        <div>
-          <h3 style="font-size:15px; font-weight:800;">Air-Gapped Security Vault &amp; Install</h3>
-          <p style="font-size:11px; color:var(--text-secondary);">Zero external APIs • 100% local on Galaxy Z Fold 8</p>
+    <div class="modal-panel" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border-hairline); margin-bottom:20px;">
+        <div style="display:grid; gap:4px;">
+          <h3 style="font-size:17px; font-weight:800;">Air-Gapped Security Vault &amp; Install</h3>
+          <p style="font-size:12px; color:var(--text-secondary);">Zero external APIs • 100% local on Galaxy Z Fold 8</p>
         </div>
-        <button class="btn-secondary" onclick="closeVaultModal()" style="padding:5px 9px;" aria-label="Close">✕</button>
+        <button class="btn-secondary" onclick="closeVaultModal()" style="min-width:42px; min-height:42px; padding:8px 12px;" aria-label="Close">✕</button>
       </div>
 
-      <div style="display:grid; gap:12px;">
-        <div class="surface-inset" style="padding:12px; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-size:12px; font-weight:700;">Encrypted Local Footprint</div>
-            <div id="vault-footprint-text" class="mono" style="font-size:11px; color:var(--text-secondary);">0 KB • AES-256-GCM</div>
+      <div style="display:grid; gap:16px;">
+        <div class="surface-inset" style="padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:grid; gap:4px;">
+            <div style="font-size:13.5px; font-weight:700;">Encrypted Local Footprint</div>
+            <div id="vault-footprint-text" class="mono" style="font-size:12px; color:var(--text-secondary);">0 KB • AES-256-GCM</div>
           </div>
           <span class="badge badge-safe mono">ZERO NETWORK</span>
         </div>
 
         <!-- 1-Click Standalone Offline Install on Z Fold 8 -->
-        <div class="surface-elevated" style="padding:13px;">
-          <div style="font-size:12px; font-weight:800; color:var(--accent-emerald); margin-bottom:4px;">1-Step Plug &amp; Play Z Fold 8 Install</div>
-          <p style="font-size:11px; color:var(--text-secondary); margin-bottom:10px;">Exports a clean, scrubbed copy (<span class="mono">FoldCredit-ZFold8.html</span>) with zero personal balances embedded. Open in Samsung Internet or Chrome and tap <strong>Add to Home screen</strong>.</p>
-          <button class="btn-primary" style="width:100%; justify-content:center;" onclick="downloadStandaloneApp()">⬇ Export Offline App (FoldCredit-ZFold8.html)</button>
+        <div class="surface-elevated" style="padding:18px; display:grid; gap:12px;">
+          <div style="font-size:14px; font-weight:800; color:var(--accent-emerald);">1-Step Plug &amp; Play Z Fold 8 Install</div>
+          <p style="font-size:12.5px; color:var(--text-secondary);">Exports a clean, scrubbed copy (<span class="mono">FoldCredit-ZFold8.html</span>) with zero personal balances embedded. Open in Samsung Internet or Chrome and tap <strong>Add to Home screen</strong>.</p>
+          <button class="btn-primary" style="width:100%;" onclick="downloadStandaloneApp()">⬇ Export Offline App (FoldCredit-ZFold8.html)</button>
         </div>
 
         <!-- 1.5-Second Hold-to-Shred Active Profile Data -->
-        <div style="padding:13px; border-radius:14px; background:rgba(244,63,94,0.08); border:1px solid rgba(244,63,94,0.3);">
-          <div style="font-size:12px; font-weight:800; color:var(--tone-danger); margin-bottom:4px;">Panic Data Destruction (<span id="shred-prof-label">Primary Vault</span>)</div>
-          <p style="font-size:11px; color:var(--text-secondary); margin-bottom:10px;">Hold for 1.5 seconds to permanently shred all encrypted cards, balances, and schedules in this profile.</p>
+        <div style="padding:18px; border-radius:16px; background:rgba(244,63,94,0.08); border:1px solid rgba(244,63,94,0.3); display:grid; gap:12px;">
+          <div style="font-size:14px; font-weight:800; color:var(--tone-danger);">Panic Data Destruction (<span id="shred-prof-label">Primary Vault</span>)</div>
+          <p style="font-size:12.5px; color:var(--text-secondary);">Hold for 1.5 seconds to permanently shred all encrypted cards, balances, and schedules in this profile.</p>
           <button id="btn-hold-shred" class="shred-btn"
             oncontextmenu="return false;"
             onmousedown="startShredHold(event)" onmouseup="cancelShredHold()" onmouseleave="cancelShredHold()"
@@ -1124,6 +1390,7 @@
     // =========================================================================
     const PROFILES_KEY = 'fc_obsidian_profiles_v3';
     const ACTIVE_PROF_KEY = 'fc_obsidian_active_v3';
+    const WELCOME_PREF_KEY = 'fc_obsidian_show_welcome_v1';
     const FEE_RATE = 0.04;
     const SETTLEMENT_WORK_DAYS = 2;
 
@@ -1134,7 +1401,7 @@
 
     let appState = {
       cards: [],
-      cashBudget: 550,
+      cashBudget: 0,
       loanLockdown: false,
       paidTranches: {},
       azeoAnchorId: null
@@ -1142,6 +1409,7 @@
 
     let currentPage = 'dashboard';
     let currentPosture = 'unfolded';
+    let showingWelcome = true;
 
     function sanitize(str) {
       return String(str || '').replace(/[<>&"'`]/g, c => ({
@@ -1286,6 +1554,61 @@
       document.getElementById('header-profile-name').textContent = prof.name + lockedSuffix;
       document.getElementById('shred-prof-label').textContent = prof.name;
       document.getElementById('w4-prof-name').textContent = prof.name;
+      const welcomeStatus = document.getElementById('welcome-vault-status');
+      if (welcomeStatus) {
+        const cardCount = appState.cards.length;
+        const countLabel = cardCount === 0
+          ? 'No cards registered yet'
+          : `${cardCount} card${cardCount === 1 ? '' : 's'} tracked`;
+        welcomeStatus.textContent = `Active Vault: ${prof.name}${lockedSuffix} • ${countLabel}`;
+      }
+      const welcomeAddBtn = document.getElementById('welcome-add-card-btn');
+      if (welcomeAddBtn) {
+        welcomeAddBtn.textContent = appState.cards.length === 0
+          ? '+ Register Your First Credit Card'
+          : '+ Add Another Credit Card';
+      }
+    }
+
+    function openWelcomeScreen() {
+      showingWelcome = true;
+      updateHeaderBadge();
+      document.getElementById('view-welcome').classList.remove('hidden');
+      document.getElementById('app-header').classList.add('hidden');
+      document.getElementById('viewport-shell').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function enterAppFromWelcome(openAddModal = false) {
+      showingWelcome = false;
+      document.getElementById('view-welcome').classList.add('hidden');
+      document.getElementById('app-header').classList.remove('hidden');
+      document.getElementById('viewport-shell').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (openAddModal) {
+        openAddCardModal();
+      }
+    }
+
+    function toggleShowWelcomeOnLaunch(enabled) {
+      try {
+        localStorage.setItem(WELCOME_PREF_KEY, enabled ? '1' : '0');
+      } catch {}
+    }
+
+    function initWelcomeScreen() {
+      let showOnLaunch = true;
+      try {
+        const stored = localStorage.getItem(WELCOME_PREF_KEY);
+        if (stored === '0') showOnLaunch = false;
+      } catch {}
+      const checkbox = document.getElementById('toggle-welcome-launch');
+      if (checkbox) checkbox.checked = showOnLaunch;
+      if (showOnLaunch) {
+        openWelcomeScreen();
+      } else {
+        enterAppFromWelcome(false);
+      }
     }
 
     // =========================================================================
@@ -1787,7 +2110,14 @@
 
       const cardsListEl = document.getElementById('dashboard-cards-list');
       if (plan.enriched.length === 0) {
-        cardsListEl.innerHTML = `<div class="surface-card" style="padding:24px; text-align:center; font-size:12px; color:var(--text-secondary);">No cards in this vault yet. Tap <strong>+ Add Card</strong> to select from the verified 20-card catalog.</div>`;
+        cardsListEl.innerHTML = `
+          <div class="surface-card" style="padding:36px 24px; text-align:center; display:grid; gap:14px; justify-items:center;">
+            <div style="width:52px; height:52px; border-radius:16px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); display:flex; align-items:center; justify-content:center; color:var(--accent-emerald); font-size:22px; font-weight:800;">+</div>
+            <div style="font-size:15px; font-weight:800; color:var(--text-strong);">Your Vault Is Ready</div>
+            <p style="font-size:13px; color:var(--text-secondary); max-width:340px;">No cards in this vault yet. Add a card from the verified 20-card U.S. catalog to start tracking utilization and payoff cutoffs.</p>
+            <button type="button" class="btn-primary" onclick="openAddCardModal()" style="margin-top:4px;">+ Add Your First Card</button>
+          </div>
+        `;
       } else {
         cardsListEl.innerHTML = plan.enriched.map((c, idx) => {
           const cid = safeId(c.id);
@@ -1805,33 +2135,33 @@
                     : `<span class="badge badge-safe mono">✓ ≤${capPctStr}% SAFE</span>`));
 
           return `
-            <article class="surface-card" style="padding:14px; border-color:${breach ? 'rgba(244,63,94,0.35)' : 'var(--border-hairline)'};">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
-                <div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <article class="surface-card" style="padding:20px; border-color:${breach ? 'rgba(244,63,94,0.35)' : 'var(--border-hairline)'};">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+                <div style="display:grid; gap:6px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                     ${badgeHtml}
-                    <span style="font-size:11px; color:var(--text-secondary);">${sanitize(c.meta.provider)}</span>
+                    <span style="font-size:12px; color:var(--text-secondary);">${sanitize(c.meta.provider)}</span>
                   </div>
-                  <h4 style="font-size:14px; font-weight:800; margin-top:4px;">${sanitize(c.meta.name)}</h4>
+                  <h4 style="font-size:16px; font-weight:800;">${sanitize(c.meta.name)}</h4>
                 </div>
-                <div style="display:flex; gap:4px;">
-                  <button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="editCard('${cid}')">Edit</button>
-                  <button class="btn-secondary" style="padding:4px 8px; font-size:11px; color:var(--tone-danger);" onclick="deleteCard('${cid}')" aria-label="Remove card">✕</button>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn-secondary" style="min-height:38px; padding:7px 13px; font-size:12px;" onclick="editCard('${cid}')">Edit</button>
+                  <button class="btn-secondary" style="min-height:38px; min-width:38px; padding:7px 11px; font-size:12px; color:var(--tone-danger);" onclick="deleteCard('${cid}')" aria-label="Remove card">✕</button>
                 </div>
               </div>
 
-              <div style="margin-bottom:8px;">
-                <div class="tabular" style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+              <div style="margin-bottom:16px;">
+                <div class="tabular" style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:13.5px; margin-bottom:8px;">
                   <span><strong>${fmtMoney(c.currBal)}</strong> <span style="color:var(--text-secondary);">/ ${fmtMoney(c.effectiveLimit)} ${c.isNpsl ? '(Exposure Cap)' : 'Limit'}</span></span>
                   <span class="mono" style="font-weight:800; color:${breach ? 'var(--tone-danger)' : 'var(--tone-safe)'};">${c.isNpsl ? 'NPSL' : uPct + '%'}</span>
                 </div>
-                <div class="gauge-track" style="height:8px;">
+                <div class="gauge-track" style="height:10px;">
                   <div class="gauge-fill-current" style="width:${barW}%; background:${barCol};"></div>
                   ${!c.isNpsl ? `<div class="gauge-marker" style="left:${plan.activeCap * 100}%; background:var(--cap-marker);"></div>` : ''}
                 </div>
               </div>
 
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:11px; color:var(--text-secondary); padding-top:8px; border-top:1px solid var(--border-hairline);">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 18px; font-size:12.5px; color:var(--text-secondary); padding-top:14px; border-top:1px solid var(--border-hairline);">
                 <span>Due: <strong style="color:var(--text-strong);">${fmtDate(c.nextDueDate)}</strong> (Min ${fmtMoney(c.minDue)})</span>
                 <span>${c.usesEom ? 'EOM Close' : 'Close'}: <strong style="color:var(--text-strong);">${fmtDate(c.nextCloseDate)}</strong></span>
                 ${!c.isNpsl && c.excessOver9Pct > 0.5 ? `<span style="color:var(--tone-sky);">To reach 9% Prime: <strong>${fmtMoney(c.excessOver9Pct)}</strong></span>` : ''}
@@ -1841,6 +2171,7 @@
         }).join('');
       }
 
+      updateHeaderBadge();
       renderAiAndGrowthPanels(plan);
       populateSimulatorSelectors(plan);
       renderPayoffPage(plan);
@@ -1856,9 +2187,9 @@
         activeTrancheRoutes.forEach(r => {
           r.tranches.forEach(t => {
             items.push(`
-              <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-emerald);">
-                <div style="font-weight:700; color:var(--text-strong); margin-bottom:2px;">Pay ${sanitize(r.target.meta.name)} using ${sanitize(t.donorName)}</div>
-                <div style="color:var(--text-secondary); font-size:11px;">
+              <div class="surface-elevated" style="padding:14px 16px; border-left:3px solid var(--accent-emerald); display:grid; gap:6px;">
+                <div style="font-weight:700; color:var(--text-strong);">Pay ${sanitize(r.target.meta.name)} using ${sanitize(t.donorName)}</div>
+                <div style="color:var(--text-secondary); font-size:12.5px; line-height:1.55;">
                   Charge <strong style="color:var(--text-strong);">${fmtMoney(t.totalDonorCharge)}</strong> (includes ${fmtMoney(t.feeAmount)} 4% fee) on <strong style="color:var(--accent-amber);">${fmtDate(t.initiateDate)}</strong>.
                   ${t.donorWasDormant ? 'Activates dormant $0 line safely.' : ''}
                   ${t.isDonorNpsl ? 'Amex NPSL shields FICO revolving utilization.' : `Keeps donor at ${t.donorPostUtil.toFixed(1)}%.`}
@@ -1869,18 +2200,18 @@
         });
       } else {
         items.push(`
-          <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-emerald);">
+          <div class="surface-elevated" style="padding:14px 16px; border-left:3px solid var(--accent-emerald); display:grid; gap:6px;">
             <div style="font-weight:700; color:var(--tone-safe);">Portfolio Optimized — Zero Fee Burn Required</div>
-            <div style="color:var(--text-secondary); font-size:11px;">Every revolving card is under your ${(plan.activeCap * 100).toFixed(1)}% cap. Direct your ${fmtMoney(appState.cashBudget)} cash pool straight to principal reduction.</div>
+            <div style="color:var(--text-secondary); font-size:12.5px; line-height:1.55;">Every revolving card is under your ${(plan.activeCap * 100).toFixed(1)}% cap. Direct your ${fmtMoney(appState.cashBudget)} cash pool straight to principal reduction.</div>
           </div>
         `);
       }
 
       if (plan.netDebtReduction < 0) {
         items.push(`
-          <div class="surface-elevated" style="padding:10px 12px; border-left:3px solid var(--accent-rose);">
+          <div class="surface-elevated" style="padding:14px 16px; border-left:3px solid var(--accent-rose); display:grid; gap:6px;">
             <div style="font-weight:700; color:var(--tone-danger);">Snowball Warning: Fee Burn Exceeds Cash Pool</div>
-            <div style="color:var(--text-secondary); font-size:11px;">Monthly 4% fees (${fmtMoney(plan.totalFeeBurn)}) exceed your allocated bank cash. Increase cash budget by ${fmtMoney(Math.abs(plan.netDebtReduction) + 25)} to maintain a downward FICO 10T debt trajectory.</div>
+            <div style="color:var(--text-secondary); font-size:12.5px; line-height:1.55;">Monthly 4% fees (${fmtMoney(plan.totalFeeBurn)}) exceed your allocated bank cash. Increase cash budget by ${fmtMoney(Math.abs(plan.netDebtReduction) + 25)} to maintain a downward FICO 10T debt trajectory.</div>
           </div>
         `);
       }
@@ -1894,18 +2225,18 @@
       let growthHtml = '';
       if (dormantCards.length > 0) {
         growthHtml += `
-          <div class="surface-inset" style="padding:9px 11px;">
-            <span class="badge badge-sky mono" style="margin-bottom:4px;">DORMANT LINE CIRCULATION</span>
-            <div style="font-size:11px; color:var(--text-secondary);">
+          <div class="surface-inset" style="padding:14px 16px; display:grid; gap:8px;">
+            <span class="badge badge-sky mono" style="width:fit-content;">DORMANT LINE CIRCULATION</span>
+            <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">
               <strong style="color:var(--text-strong);">${dormantCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> currently at $0. Using this line for straddle-splits or a $15 recurring charge keeps payment history active and prevents issuer inactivity closure.
             </div>
           </div>
         `;
       }
       growthHtml += `
-        <div class="surface-inset" style="padding:9px 11px;">
-          <span class="badge badge-safe mono" style="margin-bottom:4px;">CLI &amp; AZEO SCORE MAXIMIZER</span>
-          <div style="font-size:11px; color:var(--text-secondary);">
+        <div class="surface-inset" style="padding:14px 16px; display:grid; gap:8px;">
+          <span class="badge badge-safe mono" style="width:fit-content;">CLI &amp; AZEO SCORE MAXIMIZER</span>
+          <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">
             ${cliReadyCards.length > 0
               ? `Prime for soft-pull Credit Limit Increase: <strong style="color:var(--tone-safe);">${cliReadyCards.map(c => sanitize(c.meta.name)).join(', ')}</strong> (≤10% util).`
               : 'Keep 1 anchor card reporting 1%–9% and all others at $0 before applying for new credit (AZEO method).'}
@@ -2016,25 +2347,25 @@
     function renderPayoffPage(plan) {
       const cashCard = document.getElementById('cash-allocation-card');
       cashCard.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-          <div>
-            <h3 style="font-size:13px; font-weight:800;">Out-of-Pocket Cash Pool Allocation (${fmtMoney(appState.cashBudget)} Budget)</h3>
-            <p style="font-size:11px; color:var(--text-secondary);">Allocated in strict priority: (1) Minimum Payments Due → (2) 4.0% Transfer Fee Burn Offset → (3) Highest-Utilization Principal</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+          <div style="display:grid; gap:4px;">
+            <h3 style="font-size:16px; font-weight:800;">Out-of-Pocket Cash Pool Allocation (${fmtMoney(appState.cashBudget)} Budget)</h3>
+            <p style="font-size:12.5px; color:var(--text-secondary);">Allocated in strict priority: (1) Minimum Payments Due → (2) 4.0% Transfer Fee Burn Offset → (3) Highest-Utilization Principal</p>
           </div>
           <span class="badge ${plan.netDebtReduction >= 0 ? 'badge-safe' : 'badge-danger'} mono">
             NET DEBT REDUCTION: ${plan.netDebtReduction >= 0 ? '+' : '-'}${fmtMoney(Math.abs(plan.netDebtReduction))}
           </span>
         </div>
-        <div style="display:grid; gap:6px;">
+        <div style="display:grid; gap:12px;">
           ${plan.cashAllocations.length === 0
-            ? '<div style="font-size:12px; color:var(--text-secondary);">Set an Out-of-Pocket Cash Pool on the Main Dashboard to allocate bank funds.</div>'
+            ? '<div style="font-size:13px; color:var(--text-secondary);">Set an Out-of-Pocket Cash Pool on the Main Dashboard to allocate bank funds.</div>'
             : plan.cashAllocations.map(a => `
-              <div class="surface-inset" style="padding:8px 12px; display:flex; justify-content:space-between; align-items:center; font-size:12px; gap:8px;">
-                <div>
+              <div class="surface-inset" style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; font-size:13px; gap:12px;">
+                <div style="display:grid; gap:3px;">
                   <strong>${sanitize(a.cardName)}</strong>
-                  <span style="display:block; font-size:10px; color:var(--text-secondary);">${sanitize(a.reason)}</span>
+                  <span style="font-size:11.5px; color:var(--text-secondary);">${sanitize(a.reason)}</span>
                 </div>
-                <strong class="tabular" style="color:var(--accent-emerald);">${fmtMoney(a.amount)}</strong>
+                <strong class="tabular" style="font-size:15px; color:var(--accent-emerald);">${fmtMoney(a.amount)}</strong>
               </div>
             `).join('')}
         </div>
@@ -2043,10 +2374,10 @@
       const routesContainer = document.getElementById('payoff-routes-container');
       if (plan.straddleRoutes.length === 0) {
         routesContainer.innerHTML = `
-          <div class="surface-card" style="padding:24px; text-align:center;">
-            <span class="badge badge-safe mono" style="margin-bottom:6px;">ALL CARDS CLEAN</span>
-            <h3 style="font-size:15px; font-weight:800;">No Cards Exceed ${(plan.activeCap * 100).toFixed(1)}% Utilization</h3>
-            <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Your revolving balances are within target limits. Continue paying statement balances by each due date.</p>
+          <div class="surface-card" style="padding:36px 24px; text-align:center; display:grid; gap:10px; justify-items:center;">
+            <span class="badge badge-safe mono">ALL CARDS CLEAN</span>
+            <h3 style="font-size:17px; font-weight:800;">No Cards Exceed ${(plan.activeCap * 100).toFixed(1)}% Utilization</h3>
+            <p style="font-size:13px; color:var(--text-secondary); max-width:420px;">Your revolving balances are within target limits. Continue paying statement balances by each due date.</p>
           </div>
         `;
       } else {
@@ -2058,35 +2389,35 @@
             const did = safeId(tr.donorId);
             const isPaid = !!appState.paidTranches[trId];
             return `
-              <div class="surface-elevated" style="padding:13px; border-left:3px solid ${isPaid ? 'var(--accent-emerald)' : 'var(--accent-amber)'}; opacity:${isPaid ? '0.72' : '1'};">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                  <div>
-                    <span class="badge ${tr.type.includes('Post-Close') ? 'badge-sky' : 'badge-warn'} mono">${sanitize(tr.type)}</span>
-                    <div style="font-size:13px; font-weight:800; margin-top:4px;">
+              <div class="surface-elevated" style="padding:18px; border-left:3px solid ${isPaid ? 'var(--accent-emerald)' : 'var(--accent-amber)'}; opacity:${isPaid ? '0.72' : '1'}; display:grid; gap:14px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                  <div style="display:grid; gap:6px;">
+                    <span class="badge ${tr.type.includes('Post-Close') ? 'badge-sky' : 'badge-warn'} mono" style="width:fit-content;">${sanitize(tr.type)}</span>
+                    <div style="font-size:15px; font-weight:800;">
                       Charge ${sanitize(tr.donorName)} → Pay ${sanitize(t.meta.name)}
                     </div>
                   </div>
-                  <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; cursor:pointer; background:var(--bg-inset-solid); padding:6px 10px; border-radius:10px; border:1px solid var(--border-strong);">
-                    <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleTranchePaid('${trId}', '${tid}', '${did}', ${tr.payoffAmount}, ${tr.totalDonorCharge})" style="width:15px; height:15px; accent-color:#10B981;" />
+                  <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; cursor:pointer; background:var(--bg-inset-solid); padding:10px 14px; border-radius:12px; border:1px solid var(--border-strong);">
+                    <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleTranchePaid('${trId}', '${tid}', '${did}', ${tr.payoffAmount}, ${tr.totalDonorCharge})" style="width:17px; height:17px; accent-color:#10B981;" />
                     <span>${isPaid ? '✓ Tranche Paid' : 'Mark Tranche Paid'}</span>
                   </label>
                 </div>
 
-                <div class="tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; background:var(--bg-inset-solid); padding:9px 11px; border-radius:10px; font-size:11px; margin-bottom:8px;">
-                  <div><span style="color:var(--text-secondary); display:block;">Initiate Cutoff Date</span><strong style="color:var(--accent-amber);">${fmtDate(tr.initiateDate)}</strong></div>
-                  <div><span style="color:var(--text-secondary); display:block;">Pays Target Card</span><strong style="color:var(--accent-emerald);">${fmtMoney(tr.payoffAmount)}</strong></div>
-                  <div><span style="color:var(--text-secondary); display:block;">+4.0% Fee Friction</span><strong>+${fmtMoney(tr.feeAmount)}</strong></div>
-                  <div><span style="color:var(--text-secondary); display:block;">Total Donor Charge</span><strong>${fmtMoney(tr.totalDonorCharge)} (${tr.isDonorNpsl ? 'NPSL' : tr.donorPostUtil.toFixed(1) + '%'})</strong></div>
+                <div class="tabular" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:14px; background:var(--bg-inset-solid); padding:14px 16px; border-radius:12px; font-size:12.5px;">
+                  <div style="display:grid; gap:3px;"><span style="color:var(--text-secondary); font-size:11.5px;">Initiate Cutoff Date</span><strong style="color:var(--accent-amber);">${fmtDate(tr.initiateDate)}</strong></div>
+                  <div style="display:grid; gap:3px;"><span style="color:var(--text-secondary); font-size:11.5px;">Pays Target Card</span><strong style="color:var(--accent-emerald);">${fmtMoney(tr.payoffAmount)}</strong></div>
+                  <div style="display:grid; gap:3px;"><span style="color:var(--text-secondary); font-size:11.5px;">+4.0% Fee Friction</span><strong>+${fmtMoney(tr.feeAmount)}</strong></div>
+                  <div style="display:grid; gap:3px;"><span style="color:var(--text-secondary); font-size:11.5px;">Total Donor Charge</span><strong>${fmtMoney(tr.totalDonorCharge)} (${tr.isDonorNpsl ? 'NPSL' : tr.donorPostUtil.toFixed(1) + '%'})</strong></div>
                 </div>
 
-                <p style="font-size:11px; color:var(--text-secondary); margin-bottom:10px;">${sanitize(tr.windowNote)}</p>
+                <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">${sanitize(tr.windowNote)}</p>
 
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--border-hairline);">
-                  <span class="mono" style="font-size:10px; color:var(--text-muted);">ADD REMINDER WITH SUMMARY NOTE:</span>
-                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                    <button class="btn-secondary" style="font-size:11px; padding:5px 9px;" onclick="downloadSingleTrancheIcs('${tid}', '${trId}')">📅 .ICS File</button>
-                    <a class="btn-secondary" style="font-size:11px; padding:5px 9px; text-decoration:none; color:var(--tone-sky);" href="${buildGoogleCalLink(t, tr)}" target="_blank" rel="noopener noreferrer" onclick="openExternalCalLink(event, this.href)">Google Calendar ↗</a>
-                    <button class="btn-secondary" style="font-size:11px; padding:5px 9px; color:var(--tone-safe);" onclick="copySamsungReminder('${tid}', '${trId}')">📋 Samsung Reminder Note</button>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--border-hairline);">
+                  <span class="mono" style="font-size:10.5px; color:var(--text-muted);">ADD REMINDER WITH SUMMARY NOTE:</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button class="btn-secondary" style="min-height:38px; font-size:12px; padding:8px 13px;" onclick="downloadSingleTrancheIcs('${tid}', '${trId}')">📅 .ICS File</button>
+                    <a class="btn-secondary" style="min-height:38px; font-size:12px; padding:8px 13px; text-decoration:none; color:var(--tone-sky);" href="${buildGoogleCalLink(t, tr)}" target="_blank" rel="noopener noreferrer" onclick="openExternalCalLink(event, this.href)">Google Calendar ↗</a>
+                    <button class="btn-secondary" style="min-height:38px; font-size:12px; padding:8px 13px; color:var(--tone-safe);" onclick="copySamsungReminder('${tid}', '${trId}')">📋 Samsung Reminder Note</button>
                   </div>
                 </div>
               </div>
@@ -2094,25 +2425,25 @@
           }).join('');
 
           return `
-            <div class="surface-card" style="padding:16px; display:grid; gap:12px;">
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <div>
-                  <span class="badge badge-danger mono">PRIORITY #${rIdx + 1} TARGET</span>
-                  <h3 style="font-size:15px; font-weight:800; margin-top:4px;">${sanitize(t.meta.name)} (${(t.util * 100).toFixed(1)}% → ${(plan.activeCap * 100).toFixed(1)}%)</h3>
-                  <p style="font-size:11px; color:var(--text-secondary);">
+            <div class="surface-card" style="padding:22px; display:grid; gap:18px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px;">
+                <div style="display:grid; gap:6px;">
+                  <span class="badge badge-danger mono" style="width:fit-content;">PRIORITY #${rIdx + 1} TARGET</span>
+                  <h3 style="font-size:17px; font-weight:800;">${sanitize(t.meta.name)} (${(t.util * 100).toFixed(1)}% → ${(plan.activeCap * 100).toFixed(1)}%)</h3>
+                  <p style="font-size:12.5px; color:var(--text-secondary);">
                     ${sanitize(t.targetCutoffLabel)}: <strong>${fmtDate(t.targetCutoffDate)}</strong> • Latest 2-Working-Day Cutoff: <strong style="color:var(--accent-amber);">${fmtDate(t.initiateByDate)}</strong>
                   </p>
                 </div>
-                <div class="tabular" style="text-align:right;">
-                  <div style="font-size:11px; color:var(--text-secondary);">Total Excess Over Cap</div>
-                  <div style="font-size:18px; font-weight:800; color:var(--tone-danger);">${fmtMoney(t.excessOverCap)}</div>
+                <div class="tabular" style="text-align:right; display:grid; gap:2px;">
+                  <div style="font-size:12px; color:var(--text-secondary);">Total Excess Over Cap</div>
+                  <div style="font-size:22px; font-weight:800; color:var(--tone-danger);">${fmtMoney(t.excessOverCap)}</div>
                 </div>
               </div>
 
-              ${tranchesHtml || '<div class="surface-inset" style="padding:10px; font-size:11px; color:var(--text-secondary);">Covered directly by Out-of-Pocket Cash Pool or awaiting donor headroom.</div>'}
+              ${tranchesHtml || '<div class="surface-inset" style="padding:14px 16px; font-size:12.5px; color:var(--text-secondary);">Covered directly by Out-of-Pocket Cash Pool or awaiting donor headroom.</div>'}
 
               ${route.uncoveredShortfall > 0 ? `
-                <div style="padding:9px 12px; border-radius:10px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); font-size:11px; color:var(--tone-danger);">
+                <div style="padding:14px 16px; border-radius:12px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); font-size:12.5px; color:var(--tone-danger);">
                   <strong>${(plan.activeCap * 100).toFixed(1)}% Cap Guardrail Notice:</strong> ${fmtMoney(route.uncoveredShortfall)} cannot be shifted without pushing donor lines above ${(plan.activeCap * 100).toFixed(1)}%. Add cash to your Out-of-Pocket Pool or wait for the next statement cycle.
                 </div>
               ` : ''}
@@ -2131,21 +2462,21 @@
         completedEl.classList.remove('hidden');
         completedEl.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <span class="badge badge-safe mono">EXECUTED TRANCHES</span>
-              <h3 style="font-size:13px; font-weight:800; margin-top:4px;">Marked Paid This Cycle (Click to Undo)</h3>
+            <div style="display:grid; gap:6px;">
+              <span class="badge badge-safe mono" style="width:fit-content;">EXECUTED TRANCHES</span>
+              <h3 style="font-size:16px; font-weight:800;">Marked Paid This Cycle (Click to Undo)</h3>
             </div>
           </div>
-          <div style="display:grid; gap:8px;">
+          <div style="display:grid; gap:12px;">
             ${paidEntries.map(([trKey, rec]) => {
               const safeKey = safeId(trKey);
               return `
-                <div class="surface-inset" style="padding:10px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
-                  <div>
+                <div class="surface-inset" style="padding:14px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px;">
+                  <div style="display:grid; gap:3px;">
                     <strong style="color:var(--tone-safe);">✓ Paid ${sanitize(rec.targetName)} (${fmtMoney(rec.payoffAmt)})</strong>
-                    <span style="display:block; font-size:10px; color:var(--text-secondary);">Charged ${sanitize(rec.donorName)} ${fmtMoney(rec.donorChargeAmt)} (+4% fee)</span>
+                    <span style="font-size:11.5px; color:var(--text-secondary);">Charged ${sanitize(rec.donorName)} ${fmtMoney(rec.donorChargeAmt)} (+4% fee)</span>
                   </div>
-                  <button class="btn-secondary" style="font-size:11px; padding:5px 10px;" onclick="undoPaidTranche('${safeKey}')">Undo &amp; Restore</button>
+                  <button class="btn-secondary" style="min-height:38px; font-size:12px; padding:8px 14px;" onclick="undoPaidTranche('${safeKey}')">Undo &amp; Restore</button>
                 </div>
               `;
             }).join('')}
@@ -2804,7 +3135,7 @@
       appState = initial;
       document.getElementById('new-prof-name').value = '';
       document.getElementById('new-prof-pin').value = '';
-      document.getElementById('input-cash-budget').value = 400;
+      document.getElementById('input-cash-budget').value = 0;
       document.getElementById('toggle-lockdown').checked = false;
       updateHeaderBadge();
       document.getElementById('btn-close-profile-modal').classList.remove('hidden');
@@ -2912,6 +3243,9 @@
           return true;
         }
       }
+      if (showingWelcome) {
+        return false;
+      }
       if (currentPosture === 'widget') {
         setPosture('unfolded');
         return true;
@@ -2966,6 +3300,7 @@
       initSystemThemeWatcher();
       initSlideToConfirm();
       if (window.innerWidth < 680) setPosture('cover');
+      initWelcomeScreen();
       initVaultSystem();
     });
   </script>

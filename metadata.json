@@ -1,6 +1,6 @@
 {
   "name": "FoldCredit",
-  "description": "Air-gapped Obsidian Ledger edition credit utilization, cash pool, and straddle-split planner for Galaxy Z Fold 8",
+  "description": "Native Material 3 credit card utilization wallet with 65+ U.S. preset cards and an on-demand Gemini Donor Card Advisor.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
